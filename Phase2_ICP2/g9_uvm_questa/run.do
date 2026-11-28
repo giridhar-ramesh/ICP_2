@@ -29,7 +29,7 @@ if {$DUT == "stub"} {
 # Group 7's FC layer loads weights_0.txt .. weights_9.txt by bare filename,
 # so they must sit in the folder we simulate from. Copy them here.
 for {set i 0} {$i < 10} {incr i} {
-    file copy -force dut/weights_$i.txt weights_$i.txt
+    file copy -force dut/rtl/fullyconnected/Data/weights_$i.txt weights_$i.txt
 }
 
 # Testbench
@@ -37,10 +37,12 @@ vlog -sv -timescale 1ns/1ps +incdir+tb+tb/common+tb/agents/reset_agent+tb/agents
     tb/if/clk_rst_if.sv tb/if/pix_if.sv tb/if/result_if.sv \
     tb/g9_pkg.sv tb/tb_top.sv
 
+# +RUNDIR: full path of this folder, for the Python reference model
 # -onfinish stop: when the test ends, Questa stays open (no "finish?" popup)
 # -voptargs=+acc: keeps signals visible so they can go in the wave window
 vsim -onfinish stop -voptargs=+acc -coverage -sv_seed random \
     +UVM_NO_RELNOTES +UVM_VERBOSITY=UVM_MEDIUM +UVM_TESTNAME=$TEST \
+    "+RUNDIR=[pwd]" \
     work.tb_top
 
 add wave -divider "clock / reset"

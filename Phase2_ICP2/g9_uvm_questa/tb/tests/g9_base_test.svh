@@ -85,6 +85,22 @@ class g9_base_test extends uvm_test;
         seq.start(m_env.m_pix_agent[0].m_sqr);
     endtask
 
+    // Send one generated image of the given type (zero, full, impulse, ...)
+    task send_type(img_type_e t, int unsigned gap_pct = 0);
+        image_seq seq = image_seq::type_id::create("img_seq");
+        seq.fix_type = 1;
+        seq.img_type = t;
+        seq.gap_pct  = gap_pct;
+        seq.start(m_env.m_pix_agent[0].m_sqr);
+    endtask
+
+    // Send one generated image of a random type
+    task send_random(int unsigned gap_pct = 0);
+        image_seq seq = image_seq::type_id::create("img_seq");
+        seq.gap_pct = gap_pct;
+        seq.start(m_env.m_pix_agent[0].m_sqr);
+    endtask
+
     // Wait until the scoreboard has no image left without a result
     task wait_for_drain();
         int unsigned n = 0;

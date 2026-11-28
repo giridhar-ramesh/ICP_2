@@ -5,3 +5,6 @@ wlf*
 transcript
 /weights_*.txt
 *.ucdb
+g9_ref_in.hex
+g9_ref_out.txt
+__pycache__/

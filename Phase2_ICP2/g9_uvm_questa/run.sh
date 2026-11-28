@@ -20,13 +20,13 @@ if [ "$DUT" = "stub" ]; then
 else
     vlog -sv -timescale 1ns/1ps +cover=bcesf +incdir+dut/rtl/conv -f rtl/rtl_files.f || exit 1
     # FC layer loads weights_*.txt by bare filename: copy them to the run folder
-    cp dut/weights_[0-9].txt .
+    cp dut/rtl/fullyconnected/Data/weights_[0-9].txt .
 fi
 
 vlog -sv -timescale 1ns/1ps $INC tb/if/clk_rst_if.sv tb/if/pix_if.sv tb/if/result_if.sv \
      tb/g9_pkg.sv tb/tb_top.sv || exit 1
 
-ARGS="-sv_seed $SEED -coverage +UVM_NO_RELNOTES +UVM_VERBOSITY=UVM_MEDIUM +UVM_TESTNAME=$TEST"
+ARGS="-sv_seed $SEED -coverage +UVM_NO_RELNOTES +UVM_VERBOSITY=UVM_MEDIUM +UVM_TESTNAME=$TEST +RUNDIR=$PWD +PYTHON=python3"
 
 if [ "$MODE" = "gui" ]; then
     vsim -i work.tb_top $ARGS

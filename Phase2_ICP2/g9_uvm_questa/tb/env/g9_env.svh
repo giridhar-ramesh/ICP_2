@@ -14,6 +14,7 @@ class g9_env extends uvm_env;
     result_agent          m_result_agent [2];
     g9_scoreboard         m_scoreboard;
     g9_known_answer_model m_known;
+    g9_python_model       m_python;
 
     function new (string name, uvm_component parent);
         super.new(name, parent);
@@ -41,7 +42,8 @@ class g9_env extends uvm_env;
             m_result_agent[k] = result_agent::type_id::create(rn, this);
         end
 
-        // Reference model: Group 7's known sample answers (step 2)
+        // Group 7's known sample answers: used by the tests to fetch the
+        // MNIST images, and to self-check the Python model below
         if (!$value$plusargs("G7_DATA=%s", dir)) dir = m_cfg.data_dir;
         m_known = g9_known_answer_model::type_id::create("m_known");
         void'(m_known.load_sample(dir, 6));
@@ -49,7 +51,40 @@ class g9_env extends uvm_env;
         void'(m_known.load_sample(dir, 1));
 
         m_scoreboard = g9_scoreboard::type_id::create("m_scoreboard", this);
-        m_scoreboard.m_ref = m_known;
+        m_scoreboard.m_ref = choose_ref_model();
+    endfunction
+
+    // Reference model for the scoreboard.
+    //   default     : Group 7's Python fixed-point model (step 3)
+    //   +REF=known  : only the three known answers (step 2 behaviour)
+    // The Python model is checked against the sample 6 golden result first;
+    // if Python can't be run, the TB falls back to the known answers.
+    function g9_ref_model choose_ref_model();
+        string   mode;
+        image_t  img;
+        scores_t s_py, s_gold;
+        if ($value$plusargs("REF=%s", mode) && mode == "known") begin
+            `uvm_info(get_name(), "Reference model: known answers only (+REF=known)", UVM_LOW)
+            return m_known;
+        end
+        m_python = g9_python_model::type_id::create("m_python");
+        if (!m_known.get_image("mnist6", img) || !m_known.predict(img, s_gold)) begin
+            `uvm_warning(get_name(), "Sample 6 not loaded, cannot self-check the Python model")
+            return m_python;
+        end
+        if (!m_python.predict(img, s_py)) begin
+            `uvm_warning(get_name(), {"Python model could not be run. Falling back to the known answers: ",
+                                      "only MNIST samples 0, 1, 6 will be checked. Check that 'python' works ",
+                                      "in a command window, or pass +PYTHON=<full path to python.exe>."})
+            return m_known;
+        end
+        if (s_py != s_gold)
+            `uvm_error(get_name(), $sformatf("Python model self-check FAILED on sample 6\n  python: %s\n  golden: %s",
+                                             scores2string(s_py), scores2string(s_gold)))
+        else
+            `uvm_info(get_name(), $sformatf("Reference model: Group 7 Python model (self-check on sample 6 OK: %s)",
+                                            scores2string(s_py)), UVM_LOW)
+        return m_python;
     endfunction
 
     function void connect_phase(uvm_phase phase);

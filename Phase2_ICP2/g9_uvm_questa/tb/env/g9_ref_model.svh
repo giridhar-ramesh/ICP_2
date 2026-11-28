@@ -70,3 +70,90 @@ class g9_known_answer_model extends g9_ref_model;
         return 0;
     endfunction
 endclass : g9_known_answer_model
+
+
+//------------------------------------------------------------------------------
+// g9_python_model (step 3)
+//
+// Asks Group 7's fixed-point model (dut/Behavioral_model/fixed_point_model.py)
+// for the expected scores of any image:
+//   1. writes the 784 pixels to in_file, one two-digit hex value per line
+//   2. runs  <python> ref/g9_ref.py --in <in_file> --out <out_file> --root dut
+//   3. reads the ten scores back from out_file
+// The python command can be changed with +PYTHON=<cmd> (default "python";
+// on Linux use +PYTHON=python3).
+//------------------------------------------------------------------------------
+class g9_python_model extends g9_ref_model;
+    `uvm_object_utils(g9_python_model)
+
+    string       python   = "python";
+    string       script   = "ref/g9_ref.py";
+    string       root     = "dut";
+    string       in_file  = "g9_ref_in.hex";
+    string       out_file = "g9_ref_out.txt";
+    // Full path of the simulation folder, from run.do (+RUNDIR=...). Python is
+    // given full paths because on Windows $system() goes through cmd.exe,
+    // which cannot use a network (\\server\share) folder as its current folder.
+    string       rundir   = "";
+    int unsigned n_calls, n_fail;
+
+    function new (string name = "g9_python_model");
+        string p;
+        super.new(name);
+        if ($value$plusargs("PYTHON=%s", p)) python = p;
+        if ($value$plusargs("RUNDIR=%s", p)) rundir = p;
+    endfunction
+
+    // Path as Python should see it
+    function string full(string f);
+        return (rundir == "") ? f : {rundir, "/", f};
+    endfunction
+
+    virtual function bit predict(image_t img, output scores_t s);
+        int fd, rc, v;
+        string cmd;
+        n_calls++;
+
+        // 1. image -> hex file
+        fd = $fopen(in_file, "w");
+        if (fd == 0) begin
+            `uvm_warning(get_name(), $sformatf("Cannot write %s", in_file))
+            n_fail++;
+            return 0;
+        end
+        foreach (img[p]) $fdisplay(fd, "%02h", img[p]);
+        $fclose(fd);
+
+        // 2. run the Python model (remove the old answer first)
+        fd = $fopen(out_file, "w");
+        if (fd != 0) $fclose(fd);
+        cmd = $sformatf("%s \"%s\" --in \"%s\" --out \"%s\" --root \"%s\"",
+                        python, full(script), full(in_file), full(out_file), full(root));
+        rc  = $system(cmd);
+        if (rc != 0) begin
+            `uvm_warning(get_name(), $sformatf("Python model failed (exit %0d): %s", rc, cmd))
+            n_fail++;
+            return 0;
+        end
+
+        // 3. read the ten scores
+        fd = $fopen(out_file, "r");
+        if (fd == 0) begin
+            `uvm_warning(get_name(), $sformatf("No answer file %s from: %s", out_file, cmd))
+            n_fail++;
+            return 0;
+        end
+        for (int c = 0; c < NUM_CLASSES; c++) begin
+            if ($fscanf(fd, "%d", v) != 1) begin
+                `uvm_warning(get_name(), $sformatf("Could not read score %0d from %s", c, out_file))
+                $fclose(fd);
+                n_fail++;
+                return 0;
+            end
+            s[c] = v;
+        end
+        $fclose(fd);
+        `uvm_info(get_name(), $sformatf("Python model: %s-> class %0d", scores2string(s), argmax(s)), UVM_HIGH)
+        return 1;
+    endfunction
+endclass : g9_python_model
