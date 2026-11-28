@@ -21,9 +21,15 @@ vmap work work
 
 # DUT
 if {$DUT == "stub"} {
-    vlog -sv -timescale 1ns/1ps stub/cnn_integration_top_stub.sv 
+    vlog -sv -timescale 1ns/1ps stub/cnn_integration_top_stub.sv
 } else {
-    vlog -sv -timescale 1ns/1ps +cover=bcesf -f rtl/rtl_files.f
+    vlog -sv -timescale 1ns/1ps +cover=bcesf +incdir+../General/Group7_ICP2_DUT/rtl/conv -f rtl/rtl_files.f
+}
+
+# Group 7's FC layer loads weights_0.txt .. weights_9.txt by bare filename,
+# so they must sit in the folder we simulate from. Copy them here.
+for {set i 0} {$i < 10} {incr i} {
+    file copy -force ../General/Group7_ICP2_DUT/weights_$i.txt weights_$i.txt
 }
 
 # Testbench

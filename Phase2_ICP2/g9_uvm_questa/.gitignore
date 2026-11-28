@@ -1,0 +1,7 @@
+work/
+modelsim.ini
+vsim.wlf
+wlf*
+transcript
+/weights_*.txt
+*.ucdb

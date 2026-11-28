@@ -1,0 +1,101 @@
+//------------------------------------------------------------------------------
+// g9_base_test
+//
+// Every test extends this one. It
+//   - fetches the virtual interfaces that tb_top put in the config db
+//   - fills in g9_env_config and builds g9_env
+//   - resets the DUT and checks it raises s_axis_tready
+//   - calls run_traffic()   <- what each test overrides
+//   - waits until every image has given its result (or times out)
+//------------------------------------------------------------------------------
+class g9_base_test extends uvm_test;
+    `uvm_component_utils(g9_base_test)
+
+    g9_env_config m_cfg;
+    g9_env        m_env;
+    int unsigned  drain_timeout_cycles = 50000;
+
+    function new (string name, uvm_component parent);
+        super.new(name, parent);
+    endfunction
+
+    function void build_phase(uvm_phase phase);
+        super.build_phase(phase);
+        m_cfg = g9_env_config::type_id::create("m_cfg");
+        if (!uvm_config_db #(virtual clk_rst_if)::get(this, "", "clk_rst_vif", m_cfg.clk_rst_vif))
+            `uvm_fatal(get_name(), "No clk_rst_vif from tb_top")
+        if (!uvm_config_db #(virtual pix_if)::get(this, "", "pix_vif0", m_cfg.pix_vif[0]))
+            `uvm_fatal(get_name(), "No pix_vif0 from tb_top")
+        if (!uvm_config_db #(virtual result_if)::get(this, "", "result_vif0", m_cfg.result_vif[0]))
+            `uvm_fatal(get_name(), "No result_vif0 from tb_top")
+        uvm_config_db #(g9_env_config)::set(this, "m_env", "env_cfg", m_cfg);
+        m_env = g9_env::type_id::create("m_env", this);
+    endfunction
+
+    function void end_of_elaboration_phase(uvm_phase phase);
+        uvm_top.print_topology();
+    endfunction
+
+    task run_phase(uvm_phase phase);
+        phase.raise_objection(this);
+        do_reset(0, 10);
+        check_ready_after_reset();
+        run_traffic();
+        wait_for_drain();
+        repeat (20) @(m_cfg.clk_rst_vif.mon_cb);
+        phase.drop_objection(this);
+    endtask
+
+    // Override in each test
+    virtual task run_traffic();
+    endtask
+
+    //--------------------------------------------------------------------------
+    // Helpers for the tests
+    //--------------------------------------------------------------------------
+
+    // Reset after 'delay' cycles for 'length' cycles
+    task do_reset(int unsigned delay = 0, int unsigned length = 10);
+        reset_seq rst = reset_seq::type_id::create("rst");
+        if (!rst.randomize() with { delay == local::delay; length == local::length; })
+            `uvm_fatal(get_name(), "Failed to randomize reset_seq")
+        rst.start(m_env.m_reset_agent.m_sqr);
+    endtask
+
+    task check_ready_after_reset();
+        int unsigned n = 0;
+        while (m_cfg.pix_vif[0].mon_cb.ready !== 1'b1 && n < 100) begin
+            @(m_cfg.pix_vif[0].mon_cb);
+            n++;
+        end
+        if (m_cfg.pix_vif[0].mon_cb.ready === 1'b1)
+            `uvm_info(get_name(), $sformatf("DUT raised s_axis_tready %0d cycles after reset", n), UVM_LOW)
+        else
+            `uvm_error(get_name(), "DUT did not raise s_axis_tready within 100 cycles of reset")
+    endtask
+
+    // Send one of Group 7's sample images ("mnist6", "mnist0", "mnist1")
+    task send_sample(string nm, int unsigned gap_pct = 0);
+        image_seq seq = image_seq::type_id::create("img_seq");
+        if (!m_env.m_known.get_image(nm, seq.pixels))
+            `uvm_fatal(get_name(), $sformatf("Sample %s not loaded (check +G7_DATA / data_dir)", nm))
+        seq.use_pixels = 1;
+        seq.name_tag   = nm;
+        seq.gap_pct    = gap_pct;
+        seq.start(m_env.m_pix_agent[0].m_sqr);
+    endtask
+
+    // Wait until the scoreboard has no image left without a result
+    task wait_for_drain();
+        int unsigned n = 0;
+        // give the last image time to be accepted by the monitor
+        repeat (5) @(m_cfg.clk_rst_vif.mon_cb);
+        while (m_env.m_scoreboard.pending() > 0 && n < drain_timeout_cycles) begin
+            @(m_cfg.clk_rst_vif.mon_cb);
+            n++;
+        end
+        if (m_env.m_scoreboard.pending() > 0)
+            `uvm_error(get_name(), $sformatf("Timeout: %0d images still without a result after %0d cycles",
+                                             m_env.m_scoreboard.pending(), n))
+    endtask
+endclass : g9_base_test
