@@ -94,11 +94,61 @@ class g9_base_test extends uvm_test;
         seq.start(m_env.m_pix_agent[0].m_sqr);
     endtask
 
+    // Make (but don't send) one generated image of the given type
+    function image_t make_image(img_type_e t);
+        image_item it = image_item::type_id::create("tmp");
+        if (!it.randomize() with { img_type == t; }) `uvm_fatal(get_name(), "Failed to make image")
+        return it.pixels;
+    endfunction
+
+    // Send a fixed set of pixels
+    task send_pixels(image_t px, string tag, int unsigned gap_pct = 0);
+        image_seq seq = image_seq::type_id::create("img_seq");
+        seq.use_pixels = 1;
+        seq.pixels     = px;
+        seq.name_tag   = tag;
+        seq.gap_pct    = gap_pct;
+        seq.start(m_env.m_pix_agent[0].m_sqr);
+    endtask
+
     // Send one generated image of a random type
     task send_random(int unsigned gap_pct = 0);
         image_seq seq = image_seq::type_id::create("img_seq");
         seq.gap_pct = gap_pct;
         seq.start(m_env.m_pix_agent[0].m_sqr);
+    endtask
+
+    // Start a fc_out_ready pattern in the background and return straight away.
+    // When it ends, the result driver goes back to ready high.
+    function ready_seq start_ready(ready_mode_e mode, int unsigned cycles, int unsigned low_pct = 0);
+        ready_seq rdy = ready_seq::type_id::create("rdy");
+        rdy.mode    = mode;
+        rdy.cycles  = cycles;
+        rdy.low_pct = low_pct;
+        fork
+            rdy.start(m_env.m_result_agent[0].m_sqr);
+        join_none
+        return rdy;
+    endfunction
+
+    // Wait until the core offers a result (fc_out_valid high), or time out.
+    // Returns 1 if it came.
+    task wait_result_valid(output bit seen, input int unsigned timeout = 5000);
+        int unsigned n = 0;
+        seen = 0;
+        while (n < timeout) begin
+            @(m_cfg.result_vif[0].mon_cb);
+            if (m_cfg.result_vif[0].mon_cb.valid === 1'b1) begin
+                seen = 1;
+                return;
+            end
+            n++;
+        end
+    endtask
+
+    // Wait n clock cycles
+    task cycles(int unsigned n);
+        repeat (n) @(m_cfg.clk_rst_vif.mon_cb);
     endtask
 
     // Wait until the scoreboard has no image left without a result

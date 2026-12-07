@@ -39,6 +39,7 @@ package g9_pkg;
     `include "g9_env_config.svh"
     `include "g9_ref_model.svh"
     `include "g9_scoreboard.svh"
+    `include "g9_coverage.svh"
     `include "g9_env.svh"
 
     // Tests

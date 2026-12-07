@@ -1,0 +1,2 @@
+var g_data = {"37":{"pr":"/tb_top/i_pix_if0","ty":1,"direct":[{"n":["c_stall"],"h":79023},{"n":["c_transfer"],"h":99757}]},"38":{"pr":"/tb_top/i_result_if0","ty":1,"direct":[{"n":["c_stall"],"h":18554},{"n":["c_long_stall"],"h":18269},{"n":["c_transfer"],"h":125}]},"2":{"pr":"work.pix_if","ty":0,"direct":[{"n":["c_stall"],"h":79023},{"n":["c_transfer"],"h":99757}]},"3":{"pr":"work.result_if","ty":0,"direct":[{"n":["c_stall"],"h":18554},{"n":["c_long_stall"],"h":18269},{"n":["c_transfer"],"h":125}]}};
+processDirectivesData(g_data);

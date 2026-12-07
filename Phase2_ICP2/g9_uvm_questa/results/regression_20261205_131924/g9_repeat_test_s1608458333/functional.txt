@@ -1,0 +1,838 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /g9_pkg
+=== Design Unit: work.g9_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      9        na        na    42.50%
+        Coverpoints/Crosses         15        na        na        na
+            Covergroup Bins        118        53        65    44.91%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /g9_pkg/g9_coverage/cg_image                     50.00%        100          -    Uncovered            
+    covered/total bins:                                     5         10          -                      
+    missing/total bins:                                     5         10          -                      
+    % Hit:                                             50.00%        100          -                      
+    Coverpoint cp_type                                 50.00%        100          -    Uncovered            
+        covered/total bins:                                 5         10          -                      
+        missing/total bins:                                 5         10          -                      
+        % Hit:                                         50.00%        100          -                      
+        bin auto[IC_MNIST]                                  0          1          -    ZERO                 
+        bin auto[IC_ZERO]                                   0          1          -    ZERO                 
+        bin auto[IC_FULL]                                   4          1          -    Covered              
+        bin auto[IC_IMP_CORNER]                             0          1          -    ZERO                 
+        bin auto[IC_IMP_EDGE]                               0          1          -    ZERO                 
+        bin auto[IC_IMP_MIDDLE]                             0          1          -    ZERO                 
+        bin auto[IC_STRIPES]                                4          1          -    Covered              
+        bin auto[IC_CHECKER]                                4          1          -    Covered              
+        bin auto[IC_SPARSE]                                 4          1          -    Covered              
+        bin auto[IC_RANDOM]                                 4          1          -    Covered              
+ Covergroup instance \/g9_pkg::g9_coverage::cg_image  
+                                                       50.00%        100          -    Uncovered            
+    covered/total bins:                                     5         10          -                      
+    missing/total bins:                                     5         10          -                      
+    % Hit:                                             50.00%        100          -                      
+    Coverpoint cp_type                                 50.00%        100          -    Uncovered            
+        covered/total bins:                                 5         10          -                      
+        missing/total bins:                                 5         10          -                      
+        % Hit:                                         50.00%        100          -                      
+        bin auto[IC_MNIST]                                  0          1          -    ZERO                 
+        bin auto[IC_ZERO]                                   0          1          -    ZERO                 
+        bin auto[IC_FULL]                                   4          1          -    Covered              
+        bin auto[IC_IMP_CORNER]                             0          1          -    ZERO                 
+        bin auto[IC_IMP_EDGE]                               0          1          -    ZERO                 
+        bin auto[IC_IMP_MIDDLE]                             0          1          -    ZERO                 
+        bin auto[IC_STRIPES]                                4          1          -    Covered              
+        bin auto[IC_CHECKER]                                4          1          -    Covered              
+        bin auto[IC_SPARSE]                                 4          1          -    Covered              
+        bin auto[IC_RANDOM]                                 4          1          -    Covered              
+ TYPE /g9_pkg/g9_coverage/cg_pixel                     80.00%        100          -    Uncovered            
+    covered/total bins:                                     4          5          -                      
+    missing/total bins:                                     1          5          -                      
+    % Hit:                                             80.00%        100          -                      
+    Coverpoint cp_value                                80.00%        100          -    Uncovered            
+        covered/total bins:                                 4          5          -                      
+        missing/total bins:                                 1          5          -                      
+        % Hit:                                         80.00%        100          -                      
+        bin zero                                         5496          1          -    Covered              
+        bin low                                          1816          1          -    Covered              
+        bin mid                                             0          1          -    ZERO                 
+        bin high                                         1656          1          -    Covered              
+        bin max                                          6712          1          -    Covered              
+ Covergroup instance \/g9_pkg::g9_coverage::cg_pixel  
+                                                       80.00%        100          -    Uncovered            
+    covered/total bins:                                     4          5          -                      
+    missing/total bins:                                     1          5          -                      
+    % Hit:                                             80.00%        100          -                      
+    Coverpoint cp_value                                80.00%        100          -    Uncovered            
+        covered/total bins:                                 4          5          -                      
+        missing/total bins:                                 1          5          -                      
+        % Hit:                                         80.00%        100          -                      
+        bin zero                                         5496          1          -    Covered              
+        bin low                                          1816          1          -    Covered              
+        bin mid                                             0          1          -    ZERO                 
+        bin high                                         1656          1          -    Covered              
+        bin max                                          6712          1          -    Covered              
+ TYPE /g9_pkg/g9_coverage/cg_score                     78.33%        100          -    Uncovered            
+    covered/total bins:                                    37         54          -                      
+    missing/total bins:                                    17         54          -                      
+    % Hit:                                             68.51%        100          -                      
+    Coverpoint cp_class                               100.00%        100          -    Covered              
+        covered/total bins:                                10         10          -                      
+        missing/total bins:                                 0         10          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin c[0]                                           20          1          -    Covered              
+        bin c[1]                                           20          1          -    Covered              
+        bin c[2]                                           20          1          -    Covered              
+        bin c[3]                                           20          1          -    Covered              
+        bin c[4]                                           20          1          -    Covered              
+        bin c[5]                                           20          1          -    Covered              
+        bin c[6]                                           20          1          -    Covered              
+        bin c[7]                                           20          1          -    Covered              
+        bin c[8]                                           20          1          -    Covered              
+        bin c[9]                                           20          1          -    Covered              
+    Coverpoint cp_value                                75.00%        100          -    Uncovered            
+        covered/total bins:                                 3          4          -                      
+        missing/total bins:                                 1          4          -                      
+        % Hit:                                         75.00%        100          -                      
+        bin clamp_min                                      16          1          -    Covered              
+        bin negative                                       92          1          -    Covered              
+        bin zero                                            0          1          -    ZERO                 
+        bin positive                                       92          1          -    Covered              
+    Cross x_class_value                                60.00%        100          -    Uncovered            
+        covered/total bins:                                24         40          -                      
+        missing/total bins:                                16         40          -                      
+        % Hit:                                         60.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <c[9],positive>                             8          1          -    Covered              
+            bin <c[8],positive>                            12          1          -    Covered              
+            bin <c[7],positive>                             8          1          -    Covered              
+            bin <c[6],positive>                            12          1          -    Covered              
+            bin <c[5],positive>                             8          1          -    Covered              
+            bin <c[4],positive>                             8          1          -    Covered              
+            bin <c[3],positive>                             8          1          -    Covered              
+            bin <c[2],positive>                            12          1          -    Covered              
+            bin <c[1],positive>                             8          1          -    Covered              
+            bin <c[0],positive>                             8          1          -    Covered              
+            bin <c[9],negative>                             8          1          -    Covered              
+            bin <c[8],negative>                             4          1          -    Covered              
+            bin <c[7],negative>                            12          1          -    Covered              
+            bin <c[6],negative>                             4          1          -    Covered              
+            bin <c[5],negative>                            12          1          -    Covered              
+            bin <c[4],negative>                            12          1          -    Covered              
+            bin <c[3],negative>                            12          1          -    Covered              
+            bin <c[2],negative>                             8          1          -    Covered              
+            bin <c[1],negative>                            12          1          -    Covered              
+            bin <c[0],negative>                             8          1          -    Covered              
+            bin <c[9],clamp_min>                            4          1          -    Covered              
+            bin <c[8],clamp_min>                            4          1          -    Covered              
+            bin <c[6],clamp_min>                            4          1          -    Covered              
+            bin <c[0],clamp_min>                            4          1          -    Covered              
+            bin <*,zero>                                    0          1         10    ZERO                 
+            bin <c[7],clamp_min>                            0          1          1    ZERO                 
+            bin <c[5],clamp_min>                            0          1          1    ZERO                 
+            bin <c[4],clamp_min>                            0          1          1    ZERO                 
+            bin <c[3],clamp_min>                            0          1          1    ZERO                 
+            bin <c[2],clamp_min>                            0          1          1    ZERO                 
+            bin <c[1],clamp_min>                            0          1          1    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_score  
+                                                       78.33%        100          -    Uncovered            
+    covered/total bins:                                    37         54          -                      
+    missing/total bins:                                    17         54          -                      
+    % Hit:                                             68.51%        100          -                      
+    Coverpoint cp_class                               100.00%        100          -    Covered              
+        covered/total bins:                                10         10          -                      
+        missing/total bins:                                 0         10          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin c[0]                                           20          1          -    Covered              
+        bin c[1]                                           20          1          -    Covered              
+        bin c[2]                                           20          1          -    Covered              
+        bin c[3]                                           20          1          -    Covered              
+        bin c[4]                                           20          1          -    Covered              
+        bin c[5]                                           20          1          -    Covered              
+        bin c[6]                                           20          1          -    Covered              
+        bin c[7]                                           20          1          -    Covered              
+        bin c[8]                                           20          1          -    Covered              
+        bin c[9]                                           20          1          -    Covered              
+    Coverpoint cp_value                                75.00%        100          -    Uncovered            
+        covered/total bins:                                 3          4          -                      
+        missing/total bins:                                 1          4          -                      
+        % Hit:                                         75.00%        100          -                      
+        bin clamp_min                                      16          1          -    Covered              
+        bin negative                                       92          1          -    Covered              
+        bin zero                                            0          1          -    ZERO                 
+        bin positive                                       92          1          -    Covered              
+    Cross x_class_value                                60.00%        100          -    Uncovered            
+        covered/total bins:                                24         40          -                      
+        missing/total bins:                                16         40          -                      
+        % Hit:                                         60.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <c[9],positive>                             8          1          -    Covered              
+            bin <c[8],positive>                            12          1          -    Covered              
+            bin <c[7],positive>                             8          1          -    Covered              
+            bin <c[6],positive>                            12          1          -    Covered              
+            bin <c[5],positive>                             8          1          -    Covered              
+            bin <c[4],positive>                             8          1          -    Covered              
+            bin <c[3],positive>                             8          1          -    Covered              
+            bin <c[2],positive>                            12          1          -    Covered              
+            bin <c[1],positive>                             8          1          -    Covered              
+            bin <c[0],positive>                             8          1          -    Covered              
+            bin <c[9],negative>                             8          1          -    Covered              
+            bin <c[8],negative>                             4          1          -    Covered              
+            bin <c[7],negative>                            12          1          -    Covered              
+            bin <c[6],negative>                             4          1          -    Covered              
+            bin <c[5],negative>                            12          1          -    Covered              
+            bin <c[4],negative>                            12          1          -    Covered              
+            bin <c[3],negative>                            12          1          -    Covered              
+            bin <c[2],negative>                             8          1          -    Covered              
+            bin <c[1],negative>                            12          1          -    Covered              
+            bin <c[0],negative>                             8          1          -    Covered              
+            bin <c[9],clamp_min>                            4          1          -    Covered              
+            bin <c[8],clamp_min>                            4          1          -    Covered              
+            bin <c[6],clamp_min>                            4          1          -    Covered              
+            bin <c[0],clamp_min>                            4          1          -    Covered              
+            bin <*,zero>                                    0          1         10    ZERO                 
+            bin <c[7],clamp_min>                            0          1          1    ZERO                 
+            bin <c[5],clamp_min>                            0          1          1    ZERO                 
+            bin <c[4],clamp_min>                            0          1          1    ZERO                 
+            bin <c[3],clamp_min>                            0          1          1    ZERO                 
+            bin <c[2],clamp_min>                            0          1          1    ZERO                 
+            bin <c[1],clamp_min>                            0          1          1    ZERO                 
+ TYPE /g9_pkg/g9_coverage/cg_winner                    40.00%        100          -    Uncovered            
+    covered/total bins:                                     4         10          -                      
+    missing/total bins:                                     6         10          -                      
+    % Hit:                                             40.00%        100          -                      
+    Coverpoint cp_winner                               40.00%        100          -    Uncovered            
+        covered/total bins:                                 4         10          -                      
+        missing/total bins:                                 6         10          -                      
+        % Hit:                                         40.00%        100          -                      
+        bin c[0]                                            0          1          -    ZERO                 
+        bin c[1]                                            0          1          -    ZERO                 
+        bin c[2]                                            5          1          -    Covered              
+        bin c[3]                                            3          1          -    Covered              
+        bin c[4]                                            0          1          -    ZERO                 
+        bin c[5]                                            4          1          -    Covered              
+        bin c[6]                                            0          1          -    ZERO                 
+        bin c[7]                                            0          1          -    ZERO                 
+        bin c[8]                                            8          1          -    Covered              
+        bin c[9]                                            0          1          -    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_winner  
+                                                       40.00%        100          -    Uncovered            
+    covered/total bins:                                     4         10          -                      
+    missing/total bins:                                     6         10          -                      
+    % Hit:                                             40.00%        100          -                      
+    Coverpoint cp_winner                               40.00%        100          -    Uncovered            
+        covered/total bins:                                 4         10          -                      
+        missing/total bins:                                 6         10          -                      
+        % Hit:                                         40.00%        100          -                      
+        bin c[0]                                            0          1          -    ZERO                 
+        bin c[1]                                            0          1          -    ZERO                 
+        bin c[2]                                            5          1          -    Covered              
+        bin c[3]                                            3          1          -    Covered              
+        bin c[4]                                            0          1          -    ZERO                 
+        bin c[5]                                            4          1          -    Covered              
+        bin c[6]                                            0          1          -    ZERO                 
+        bin c[7]                                            0          1          -    ZERO                 
+        bin c[8]                                            8          1          -    Covered              
+        bin c[9]                                            0          1          -    ZERO                 
+ TYPE /g9_pkg/g9_coverage/cg_plus127 [1]                0.00%        100          -    ZERO                 
+    covered/total bins: [1]                                 0         10          -                      
+    missing/total bins: [1]                                10         10          -                      
+    % Hit: [1]                                          0.00%        100          -                      
+    Coverpoint cp_class                                 0.00%        100          -    ZERO                 
+        covered/total bins:                                 0         10          -                      
+        missing/total bins:                                10         10          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin c[0]                                            0          1          -    ZERO                 
+        bin c[1]                                            0          1          -    ZERO                 
+        bin c[2]                                            0          1          -    ZERO                 
+        bin c[3]                                            0          1          -    ZERO                 
+        bin c[4]                                            0          1          -    ZERO                 
+        bin c[5]                                            0          1          -    ZERO                 
+        bin c[6]                                            0          1          -    ZERO                 
+        bin c[7]                                            0          1          -    ZERO                 
+        bin c[8]                                            0          1          -    ZERO                 
+        bin c[9]                                            0          1          -    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_plus127  [1] 
+                                                        0.00%        100          -    ZERO                 
+    covered/total bins: [1]                                 0         10          -                      
+    missing/total bins: [1]                                10         10          -                      
+    % Hit: [1]                                          0.00%        100          -                      
+    Coverpoint cp_class                                 0.00%        100          -    ZERO                 
+        covered/total bins:                                 0         10          -                      
+        missing/total bins:                                10         10          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin c[0]                                            0          1          -    ZERO                 
+        bin c[1]                                            0          1          -    ZERO                 
+        bin c[2]                                            0          1          -    ZERO                 
+        bin c[3]                                            0          1          -    ZERO                 
+        bin c[4]                                            0          1          -    ZERO                 
+        bin c[5]                                            0          1          -    ZERO                 
+        bin c[6]                                            0          1          -    ZERO                 
+        bin c[7]                                            0          1          -    ZERO                 
+        bin c[8]                                            0          1          -    ZERO                 
+        bin c[9]                                            0          1          -    ZERO                 
+ TYPE /g9_pkg/g9_coverage/cg_gap                        0.00%        100          -    ZERO                 
+    covered/total bins:                                     0         11          -                      
+    missing/total bins:                                    11         11          -                      
+    % Hit:                                              0.00%        100          -                      
+    Coverpoint cp_len                                   0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          2          -                      
+        missing/total bins:                                 2          2          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin short_gap                                       0          1          -    ZERO                 
+        bin long_gap                                        0          1          -    ZERO                 
+    Coverpoint cp_pos                                   0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          3          -                      
+        missing/total bins:                                 3          3          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin auto[ROW_START]                                 0          1          -    ZERO                 
+        bin auto[ROW_MIDDLE]                                0          1          -    ZERO                 
+        bin auto[ROW_END]                                   0          1          -    ZERO                 
+    Cross x_len_pos                                     0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          6          -                      
+        missing/total bins:                                 6          6          -                      
+        % Hit:                                          0.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <*,*>                                       0          1          6    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_gap  
+                                                        0.00%        100          -    ZERO                 
+    covered/total bins:                                     0         11          -                      
+    missing/total bins:                                    11         11          -                      
+    % Hit:                                              0.00%        100          -                      
+    Coverpoint cp_len                                   0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          2          -                      
+        missing/total bins:                                 2          2          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin short_gap                                       0          1          -    ZERO                 
+        bin long_gap                                        0          1          -    ZERO                 
+    Coverpoint cp_pos                                   0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          3          -                      
+        missing/total bins:                                 3          3          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin auto[ROW_START]                                 0          1          -    ZERO                 
+        bin auto[ROW_MIDDLE]                                0          1          -    ZERO                 
+        bin auto[ROW_END]                                   0          1          -    ZERO                 
+    Cross x_len_pos                                     0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          6          -                      
+        missing/total bins:                                 6          6          -                      
+        % Hit:                                          0.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <*,*>                                       0          1          6    ZERO                 
+ TYPE /g9_pkg/g9_coverage/cg_stall                     66.66%        100          -    Uncovered            
+    covered/total bins:                                     2          3          -                      
+    missing/total bins:                                     1          3          -                      
+    % Hit:                                             66.66%        100          -                      
+    Coverpoint cp_len                                  66.66%        100          -    Uncovered            
+        covered/total bins:                                 2          3          -                      
+        missing/total bins:                                 1          3          -                      
+        % Hit:                                         66.66%        100          -                      
+        bin short_stall                                 12796          1          -    Covered              
+        bin long_stall                                    140          1          -    Covered              
+        bin very_long                                       0          1          -    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_stall  
+                                                       66.66%        100          -    Uncovered            
+    covered/total bins:                                     2          3          -                      
+    missing/total bins:                                     1          3          -                      
+    % Hit:                                             66.66%        100          -                      
+    Coverpoint cp_len                                  66.66%        100          -    Uncovered            
+        covered/total bins:                                 2          3          -                      
+        missing/total bins:                                 1          3          -                      
+        % Hit:                                         66.66%        100          -                      
+        bin short_stall                                 12796          1          -    Covered              
+        bin long_stall                                    140          1          -    Covered              
+        bin very_long                                       0          1          -    ZERO                 
+ TYPE /g9_pkg/g9_coverage/cg_ready                      0.00%        100          -    ZERO                 
+    covered/total bins:                                     0         11          -                      
+    missing/total bins:                                    11         11          -                      
+    % Hit:                                              0.00%        100          -                      
+    Coverpoint cp_len                                   0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          3          -                      
+        missing/total bins:                                 3          3          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin short_low                                       0          1          -    ZERO                 
+        bin long_low                                        0          1          -    ZERO                 
+        bin very_long                                       0          1          -    ZERO                 
+    Coverpoint cp_waiting                               0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          2          -                      
+        missing/total bins:                                 2          2          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin auto[0]                                         0          1          -    ZERO                 
+        bin auto[1]                                         0          1          -    ZERO                 
+    Cross x_len_waiting                                 0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          6          -                      
+        missing/total bins:                                 6          6          -                      
+        % Hit:                                          0.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <*,*>                                       0          1          6    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_ready  
+                                                        0.00%        100          -    ZERO                 
+    covered/total bins:                                     0         11          -                      
+    missing/total bins:                                    11         11          -                      
+    % Hit:                                              0.00%        100          -                      
+    Coverpoint cp_len                                   0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          3          -                      
+        missing/total bins:                                 3          3          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin short_low                                       0          1          -    ZERO                 
+        bin long_low                                        0          1          -    ZERO                 
+        bin very_long                                       0          1          -    ZERO                 
+    Coverpoint cp_waiting                               0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          2          -                      
+        missing/total bins:                                 2          2          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin auto[0]                                         0          1          -    ZERO                 
+        bin auto[1]                                         0          1          -    ZERO                 
+    Cross x_len_waiting                                 0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          6          -                      
+        missing/total bins:                                 6          6          -                      
+        % Hit:                                          0.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <*,*>                                       0          1          6    ZERO                 
+ TYPE /g9_pkg/g9_coverage/cg_reset                     25.00%        100          -    Uncovered            
+    covered/total bins:                                     1          4          -                      
+    missing/total bins:                                     3          4          -                      
+    % Hit:                                             25.00%        100          -                      
+    Coverpoint cp_case                                 25.00%        100          -    Uncovered            
+        covered/total bins:                                 1          4          -                      
+        missing/total bins:                                 3          4          -                      
+        % Hit:                                         25.00%        100          -                      
+        bin auto[RST_IDLE]                                  5          1          -    Covered              
+        bin auto[RST_DURING_INPUT]                          0          1          -    ZERO                 
+        bin auto[RST_DURING_COMPUTE]                        0          1          -    ZERO                 
+        bin auto[RST_RESULT_WAITING]                        0          1          -    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_reset  
+                                                       25.00%        100          -    Uncovered            
+    covered/total bins:                                     1          4          -                      
+    missing/total bins:                                     3          4          -                      
+    % Hit:                                             25.00%        100          -                      
+    Coverpoint cp_case                                 25.00%        100          -    Uncovered            
+        covered/total bins:                                 1          4          -                      
+        missing/total bins:                                 3          4          -                      
+        % Hit:                                         25.00%        100          -                      
+        bin auto[RST_IDLE]                                  5          1          -    Covered              
+        bin auto[RST_DURING_INPUT]                          0          1          -    ZERO                 
+        bin auto[RST_DURING_COMPUTE]                        0          1          -    ZERO                 
+        bin auto[RST_RESULT_WAITING]                        0          1          -    ZERO                 
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /g9_pkg/g9_coverage/cg_image                     50.00%        100          -    Uncovered            
+    covered/total bins:                                     5         10          -                      
+    missing/total bins:                                     5         10          -                      
+    % Hit:                                             50.00%        100          -                      
+    Coverpoint cp_type                                 50.00%        100          -    Uncovered            
+        covered/total bins:                                 5         10          -                      
+        missing/total bins:                                 5         10          -                      
+        % Hit:                                         50.00%        100          -                      
+        bin auto[IC_MNIST]                                  0          1          -    ZERO                 
+        bin auto[IC_ZERO]                                   0          1          -    ZERO                 
+        bin auto[IC_FULL]                                   4          1          -    Covered              
+        bin auto[IC_IMP_CORNER]                             0          1          -    ZERO                 
+        bin auto[IC_IMP_EDGE]                               0          1          -    ZERO                 
+        bin auto[IC_IMP_MIDDLE]                             0          1          -    ZERO                 
+        bin auto[IC_STRIPES]                                4          1          -    Covered              
+        bin auto[IC_CHECKER]                                4          1          -    Covered              
+        bin auto[IC_SPARSE]                                 4          1          -    Covered              
+        bin auto[IC_RANDOM]                                 4          1          -    Covered              
+ Covergroup instance \/g9_pkg::g9_coverage::cg_image  
+                                                       50.00%        100          -    Uncovered            
+    covered/total bins:                                     5         10          -                      
+    missing/total bins:                                     5         10          -                      
+    % Hit:                                             50.00%        100          -                      
+    Coverpoint cp_type                                 50.00%        100          -    Uncovered            
+        covered/total bins:                                 5         10          -                      
+        missing/total bins:                                 5         10          -                      
+        % Hit:                                         50.00%        100          -                      
+        bin auto[IC_MNIST]                                  0          1          -    ZERO                 
+        bin auto[IC_ZERO]                                   0          1          -    ZERO                 
+        bin auto[IC_FULL]                                   4          1          -    Covered              
+        bin auto[IC_IMP_CORNER]                             0          1          -    ZERO                 
+        bin auto[IC_IMP_EDGE]                               0          1          -    ZERO                 
+        bin auto[IC_IMP_MIDDLE]                             0          1          -    ZERO                 
+        bin auto[IC_STRIPES]                                4          1          -    Covered              
+        bin auto[IC_CHECKER]                                4          1          -    Covered              
+        bin auto[IC_SPARSE]                                 4          1          -    Covered              
+        bin auto[IC_RANDOM]                                 4          1          -    Covered              
+ TYPE /g9_pkg/g9_coverage/cg_pixel                     80.00%        100          -    Uncovered            
+    covered/total bins:                                     4          5          -                      
+    missing/total bins:                                     1          5          -                      
+    % Hit:                                             80.00%        100          -                      
+    Coverpoint cp_value                                80.00%        100          -    Uncovered            
+        covered/total bins:                                 4          5          -                      
+        missing/total bins:                                 1          5          -                      
+        % Hit:                                         80.00%        100          -                      
+        bin zero                                         5496          1          -    Covered              
+        bin low                                          1816          1          -    Covered              
+        bin mid                                             0          1          -    ZERO                 
+        bin high                                         1656          1          -    Covered              
+        bin max                                          6712          1          -    Covered              
+ Covergroup instance \/g9_pkg::g9_coverage::cg_pixel  
+                                                       80.00%        100          -    Uncovered            
+    covered/total bins:                                     4          5          -                      
+    missing/total bins:                                     1          5          -                      
+    % Hit:                                             80.00%        100          -                      
+    Coverpoint cp_value                                80.00%        100          -    Uncovered            
+        covered/total bins:                                 4          5          -                      
+        missing/total bins:                                 1          5          -                      
+        % Hit:                                         80.00%        100          -                      
+        bin zero                                         5496          1          -    Covered              
+        bin low                                          1816          1          -    Covered              
+        bin mid                                             0          1          -    ZERO                 
+        bin high                                         1656          1          -    Covered              
+        bin max                                          6712          1          -    Covered              
+ TYPE /g9_pkg/g9_coverage/cg_score                     78.33%        100          -    Uncovered            
+    covered/total bins:                                    37         54          -                      
+    missing/total bins:                                    17         54          -                      
+    % Hit:                                             68.51%        100          -                      
+    Coverpoint cp_class                               100.00%        100          -    Covered              
+        covered/total bins:                                10         10          -                      
+        missing/total bins:                                 0         10          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin c[0]                                           20          1          -    Covered              
+        bin c[1]                                           20          1          -    Covered              
+        bin c[2]                                           20          1          -    Covered              
+        bin c[3]                                           20          1          -    Covered              
+        bin c[4]                                           20          1          -    Covered              
+        bin c[5]                                           20          1          -    Covered              
+        bin c[6]                                           20          1          -    Covered              
+        bin c[7]                                           20          1          -    Covered              
+        bin c[8]                                           20          1          -    Covered              
+        bin c[9]                                           20          1          -    Covered              
+    Coverpoint cp_value                                75.00%        100          -    Uncovered            
+        covered/total bins:                                 3          4          -                      
+        missing/total bins:                                 1          4          -                      
+        % Hit:                                         75.00%        100          -                      
+        bin clamp_min                                      16          1          -    Covered              
+        bin negative                                       92          1          -    Covered              
+        bin zero                                            0          1          -    ZERO                 
+        bin positive                                       92          1          -    Covered              
+    Cross x_class_value                                60.00%        100          -    Uncovered            
+        covered/total bins:                                24         40          -                      
+        missing/total bins:                                16         40          -                      
+        % Hit:                                         60.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <c[9],positive>                             8          1          -    Covered              
+            bin <c[8],positive>                            12          1          -    Covered              
+            bin <c[7],positive>                             8          1          -    Covered              
+            bin <c[6],positive>                            12          1          -    Covered              
+            bin <c[5],positive>                             8          1          -    Covered              
+            bin <c[4],positive>                             8          1          -    Covered              
+            bin <c[3],positive>                             8          1          -    Covered              
+            bin <c[2],positive>                            12          1          -    Covered              
+            bin <c[1],positive>                             8          1          -    Covered              
+            bin <c[0],positive>                             8          1          -    Covered              
+            bin <c[9],negative>                             8          1          -    Covered              
+            bin <c[8],negative>                             4          1          -    Covered              
+            bin <c[7],negative>                            12          1          -    Covered              
+            bin <c[6],negative>                             4          1          -    Covered              
+            bin <c[5],negative>                            12          1          -    Covered              
+            bin <c[4],negative>                            12          1          -    Covered              
+            bin <c[3],negative>                            12          1          -    Covered              
+            bin <c[2],negative>                             8          1          -    Covered              
+            bin <c[1],negative>                            12          1          -    Covered              
+            bin <c[0],negative>                             8          1          -    Covered              
+            bin <c[9],clamp_min>                            4          1          -    Covered              
+            bin <c[8],clamp_min>                            4          1          -    Covered              
+            bin <c[6],clamp_min>                            4          1          -    Covered              
+            bin <c[0],clamp_min>                            4          1          -    Covered              
+            bin <*,zero>                                    0          1         10    ZERO                 
+            bin <c[7],clamp_min>                            0          1          1    ZERO                 
+            bin <c[5],clamp_min>                            0          1          1    ZERO                 
+            bin <c[4],clamp_min>                            0          1          1    ZERO                 
+            bin <c[3],clamp_min>                            0          1          1    ZERO                 
+            bin <c[2],clamp_min>                            0          1          1    ZERO                 
+            bin <c[1],clamp_min>                            0          1          1    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_score  
+                                                       78.33%        100          -    Uncovered            
+    covered/total bins:                                    37         54          -                      
+    missing/total bins:                                    17         54          -                      
+    % Hit:                                             68.51%        100          -                      
+    Coverpoint cp_class                               100.00%        100          -    Covered              
+        covered/total bins:                                10         10          -                      
+        missing/total bins:                                 0         10          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin c[0]                                           20          1          -    Covered              
+        bin c[1]                                           20          1          -    Covered              
+        bin c[2]                                           20          1          -    Covered              
+        bin c[3]                                           20          1          -    Covered              
+        bin c[4]                                           20          1          -    Covered              
+        bin c[5]                                           20          1          -    Covered              
+        bin c[6]                                           20          1          -    Covered              
+        bin c[7]                                           20          1          -    Covered              
+        bin c[8]                                           20          1          -    Covered              
+        bin c[9]                                           20          1          -    Covered              
+    Coverpoint cp_value                                75.00%        100          -    Uncovered            
+        covered/total bins:                                 3          4          -                      
+        missing/total bins:                                 1          4          -                      
+        % Hit:                                         75.00%        100          -                      
+        bin clamp_min                                      16          1          -    Covered              
+        bin negative                                       92          1          -    Covered              
+        bin zero                                            0          1          -    ZERO                 
+        bin positive                                       92          1          -    Covered              
+    Cross x_class_value                                60.00%        100          -    Uncovered            
+        covered/total bins:                                24         40          -                      
+        missing/total bins:                                16         40          -                      
+        % Hit:                                         60.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <c[9],positive>                             8          1          -    Covered              
+            bin <c[8],positive>                            12          1          -    Covered              
+            bin <c[7],positive>                             8          1          -    Covered              
+            bin <c[6],positive>                            12          1          -    Covered              
+            bin <c[5],positive>                             8          1          -    Covered              
+            bin <c[4],positive>                             8          1          -    Covered              
+            bin <c[3],positive>                             8          1          -    Covered              
+            bin <c[2],positive>                            12          1          -    Covered              
+            bin <c[1],positive>                             8          1          -    Covered              
+            bin <c[0],positive>                             8          1          -    Covered              
+            bin <c[9],negative>                             8          1          -    Covered              
+            bin <c[8],negative>                             4          1          -    Covered              
+            bin <c[7],negative>                            12          1          -    Covered              
+            bin <c[6],negative>                             4          1          -    Covered              
+            bin <c[5],negative>                            12          1          -    Covered              
+            bin <c[4],negative>                            12          1          -    Covered              
+            bin <c[3],negative>                            12          1          -    Covered              
+            bin <c[2],negative>                             8          1          -    Covered              
+            bin <c[1],negative>                            12          1          -    Covered              
+            bin <c[0],negative>                             8          1          -    Covered              
+            bin <c[9],clamp_min>                            4          1          -    Covered              
+            bin <c[8],clamp_min>                            4          1          -    Covered              
+            bin <c[6],clamp_min>                            4          1          -    Covered              
+            bin <c[0],clamp_min>                            4          1          -    Covered              
+            bin <*,zero>                                    0          1         10    ZERO                 
+            bin <c[7],clamp_min>                            0          1          1    ZERO                 
+            bin <c[5],clamp_min>                            0          1          1    ZERO                 
+            bin <c[4],clamp_min>                            0          1          1    ZERO                 
+            bin <c[3],clamp_min>                            0          1          1    ZERO                 
+            bin <c[2],clamp_min>                            0          1          1    ZERO                 
+            bin <c[1],clamp_min>                            0          1          1    ZERO                 
+ TYPE /g9_pkg/g9_coverage/cg_winner                    40.00%        100          -    Uncovered            
+    covered/total bins:                                     4         10          -                      
+    missing/total bins:                                     6         10          -                      
+    % Hit:                                             40.00%        100          -                      
+    Coverpoint cp_winner                               40.00%        100          -    Uncovered            
+        covered/total bins:                                 4         10          -                      
+        missing/total bins:                                 6         10          -                      
+        % Hit:                                         40.00%        100          -                      
+        bin c[0]                                            0          1          -    ZERO                 
+        bin c[1]                                            0          1          -    ZERO                 
+        bin c[2]                                            5          1          -    Covered              
+        bin c[3]                                            3          1          -    Covered              
+        bin c[4]                                            0          1          -    ZERO                 
+        bin c[5]                                            4          1          -    Covered              
+        bin c[6]                                            0          1          -    ZERO                 
+        bin c[7]                                            0          1          -    ZERO                 
+        bin c[8]                                            8          1          -    Covered              
+        bin c[9]                                            0          1          -    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_winner  
+                                                       40.00%        100          -    Uncovered            
+    covered/total bins:                                     4         10          -                      
+    missing/total bins:                                     6         10          -                      
+    % Hit:                                             40.00%        100          -                      
+    Coverpoint cp_winner                               40.00%        100          -    Uncovered            
+        covered/total bins:                                 4         10          -                      
+        missing/total bins:                                 6         10          -                      
+        % Hit:                                         40.00%        100          -                      
+        bin c[0]                                            0          1          -    ZERO                 
+        bin c[1]                                            0          1          -    ZERO                 
+        bin c[2]                                            5          1          -    Covered              
+        bin c[3]                                            3          1          -    Covered              
+        bin c[4]                                            0          1          -    ZERO                 
+        bin c[5]                                            4          1          -    Covered              
+        bin c[6]                                            0          1          -    ZERO                 
+        bin c[7]                                            0          1          -    ZERO                 
+        bin c[8]                                            8          1          -    Covered              
+        bin c[9]                                            0          1          -    ZERO                 
+ TYPE /g9_pkg/g9_coverage/cg_plus127 [1]                0.00%        100          -    ZERO                 
+    covered/total bins: [1]                                 0         10          -                      
+    missing/total bins: [1]                                10         10          -                      
+    % Hit: [1]                                          0.00%        100          -                      
+    Coverpoint cp_class                                 0.00%        100          -    ZERO                 
+        covered/total bins:                                 0         10          -                      
+        missing/total bins:                                10         10          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin c[0]                                            0          1          -    ZERO                 
+        bin c[1]                                            0          1          -    ZERO                 
+        bin c[2]                                            0          1          -    ZERO                 
+        bin c[3]                                            0          1          -    ZERO                 
+        bin c[4]                                            0          1          -    ZERO                 
+        bin c[5]                                            0          1          -    ZERO                 
+        bin c[6]                                            0          1          -    ZERO                 
+        bin c[7]                                            0          1          -    ZERO                 
+        bin c[8]                                            0          1          -    ZERO                 
+        bin c[9]                                            0          1          -    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_plus127  [1] 
+                                                        0.00%        100          -    ZERO                 
+    covered/total bins: [1]                                 0         10          -                      
+    missing/total bins: [1]                                10         10          -                      
+    % Hit: [1]                                          0.00%        100          -                      
+    Coverpoint cp_class                                 0.00%        100          -    ZERO                 
+        covered/total bins:                                 0         10          -                      
+        missing/total bins:                                10         10          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin c[0]                                            0          1          -    ZERO                 
+        bin c[1]                                            0          1          -    ZERO                 
+        bin c[2]                                            0          1          -    ZERO                 
+        bin c[3]                                            0          1          -    ZERO                 
+        bin c[4]                                            0          1          -    ZERO                 
+        bin c[5]                                            0          1          -    ZERO                 
+        bin c[6]                                            0          1          -    ZERO                 
+        bin c[7]                                            0          1          -    ZERO                 
+        bin c[8]                                            0          1          -    ZERO                 
+        bin c[9]                                            0          1          -    ZERO                 
+ TYPE /g9_pkg/g9_coverage/cg_gap                        0.00%        100          -    ZERO                 
+    covered/total bins:                                     0         11          -                      
+    missing/total bins:                                    11         11          -                      
+    % Hit:                                              0.00%        100          -                      
+    Coverpoint cp_len                                   0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          2          -                      
+        missing/total bins:                                 2          2          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin short_gap                                       0          1          -    ZERO                 
+        bin long_gap                                        0          1          -    ZERO                 
+    Coverpoint cp_pos                                   0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          3          -                      
+        missing/total bins:                                 3          3          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin auto[ROW_START]                                 0          1          -    ZERO                 
+        bin auto[ROW_MIDDLE]                                0          1          -    ZERO                 
+        bin auto[ROW_END]                                   0          1          -    ZERO                 
+    Cross x_len_pos                                     0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          6          -                      
+        missing/total bins:                                 6          6          -                      
+        % Hit:                                          0.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <*,*>                                       0          1          6    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_gap  
+                                                        0.00%        100          -    ZERO                 
+    covered/total bins:                                     0         11          -                      
+    missing/total bins:                                    11         11          -                      
+    % Hit:                                              0.00%        100          -                      
+    Coverpoint cp_len                                   0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          2          -                      
+        missing/total bins:                                 2          2          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin short_gap                                       0          1          -    ZERO                 
+        bin long_gap                                        0          1          -    ZERO                 
+    Coverpoint cp_pos                                   0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          3          -                      
+        missing/total bins:                                 3          3          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin auto[ROW_START]                                 0          1          -    ZERO                 
+        bin auto[ROW_MIDDLE]                                0          1          -    ZERO                 
+        bin auto[ROW_END]                                   0          1          -    ZERO                 
+    Cross x_len_pos                                     0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          6          -                      
+        missing/total bins:                                 6          6          -                      
+        % Hit:                                          0.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <*,*>                                       0          1          6    ZERO                 
+ TYPE /g9_pkg/g9_coverage/cg_stall                     66.66%        100          -    Uncovered            
+    covered/total bins:                                     2          3          -                      
+    missing/total bins:                                     1          3          -                      
+    % Hit:                                             66.66%        100          -                      
+    Coverpoint cp_len                                  66.66%        100          -    Uncovered            
+        covered/total bins:                                 2          3          -                      
+        missing/total bins:                                 1          3          -                      
+        % Hit:                                         66.66%        100          -                      
+        bin short_stall                                 12796          1          -    Covered              
+        bin long_stall                                    140          1          -    Covered              
+        bin very_long                                       0          1          -    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_stall  
+                                                       66.66%        100          -    Uncovered            
+    covered/total bins:                                     2          3          -                      
+    missing/total bins:                                     1          3          -                      
+    % Hit:                                             66.66%        100          -                      
+    Coverpoint cp_len                                  66.66%        100          -    Uncovered            
+        covered/total bins:                                 2          3          -                      
+        missing/total bins:                                 1          3          -                      
+        % Hit:                                         66.66%        100          -                      
+        bin short_stall                                 12796          1          -    Covered              
+        bin long_stall                                    140          1          -    Covered              
+        bin very_long                                       0          1          -    ZERO                 
+ TYPE /g9_pkg/g9_coverage/cg_ready                      0.00%        100          -    ZERO                 
+    covered/total bins:                                     0         11          -                      
+    missing/total bins:                                    11         11          -                      
+    % Hit:                                              0.00%        100          -                      
+    Coverpoint cp_len                                   0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          3          -                      
+        missing/total bins:                                 3          3          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin short_low                                       0          1          -    ZERO                 
+        bin long_low                                        0          1          -    ZERO                 
+        bin very_long                                       0          1          -    ZERO                 
+    Coverpoint cp_waiting                               0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          2          -                      
+        missing/total bins:                                 2          2          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin auto[0]                                         0          1          -    ZERO                 
+        bin auto[1]                                         0          1          -    ZERO                 
+    Cross x_len_waiting                                 0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          6          -                      
+        missing/total bins:                                 6          6          -                      
+        % Hit:                                          0.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <*,*>                                       0          1          6    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_ready  
+                                                        0.00%        100          -    ZERO                 
+    covered/total bins:                                     0         11          -                      
+    missing/total bins:                                    11         11          -                      
+    % Hit:                                              0.00%        100          -                      
+    Coverpoint cp_len                                   0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          3          -                      
+        missing/total bins:                                 3          3          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin short_low                                       0          1          -    ZERO                 
+        bin long_low                                        0          1          -    ZERO                 
+        bin very_long                                       0          1          -    ZERO                 
+    Coverpoint cp_waiting                               0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          2          -                      
+        missing/total bins:                                 2          2          -                      
+        % Hit:                                          0.00%        100          -                      
+        bin auto[0]                                         0          1          -    ZERO                 
+        bin auto[1]                                         0          1          -    ZERO                 
+    Cross x_len_waiting                                 0.00%        100          -    ZERO                 
+        covered/total bins:                                 0          6          -                      
+        missing/total bins:                                 6          6          -                      
+        % Hit:                                          0.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <*,*>                                       0          1          6    ZERO                 
+ TYPE /g9_pkg/g9_coverage/cg_reset                     25.00%        100          -    Uncovered            
+    covered/total bins:                                     1          4          -                      
+    missing/total bins:                                     3          4          -                      
+    % Hit:                                             25.00%        100          -                      
+    Coverpoint cp_case                                 25.00%        100          -    Uncovered            
+        covered/total bins:                                 1          4          -                      
+        missing/total bins:                                 3          4          -                      
+        % Hit:                                         25.00%        100          -                      
+        bin auto[RST_IDLE]                                  5          1          -    Covered              
+        bin auto[RST_DURING_INPUT]                          0          1          -    ZERO                 
+        bin auto[RST_DURING_COMPUTE]                        0          1          -    ZERO                 
+        bin auto[RST_RESULT_WAITING]                        0          1          -    ZERO                 
+ Covergroup instance \/g9_pkg::g9_coverage::cg_reset  
+                                                       25.00%        100          -    Uncovered            
+    covered/total bins:                                     1          4          -                      
+    missing/total bins:                                     3          4          -                      
+    % Hit:                                             25.00%        100          -                      
+    Coverpoint cp_case                                 25.00%        100          -    Uncovered            
+        covered/total bins:                                 1          4          -                      
+        missing/total bins:                                 3          4          -                      
+        % Hit:                                         25.00%        100          -                      
+        bin auto[RST_IDLE]                                  5          1          -    Covered              
+        bin auto[RST_DURING_INPUT]                          0          1          -    ZERO                 
+        bin auto[RST_DURING_COMPUTE]                        0          1          -    ZERO                 
+        bin auto[RST_RESULT_WAITING]                        0          1          -    ZERO                 
+
+ [1] - Does not contribute coverage as weight is 0
+
+TOTAL COVERGROUP COVERAGE: 42.50%  COVERGROUP TYPES: 9
+
+Total Coverage By Instance (filtered view): 42.50%
+

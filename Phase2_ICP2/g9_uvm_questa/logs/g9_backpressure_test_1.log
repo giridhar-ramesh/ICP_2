@@ -1,0 +1,303 @@
+# vsim -onfinish stop -coverage -sv_seed 1 -l logs/g9_backpressure_test_1.log "+UVM_NO_RELNOTES" "+UVM_VERBOSITY=UVM_LOW" "+UVM_TESTNAME=g9_backpressure_test" "+RUNDIR=H:/Documents/ICP_2/Phase2_ICP2/g9_uvm_questa" work.tb_top 
+# Start time: 12:49:48 on Dec 05,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt1
+# Loading sv_std.std
+# Loading work.clk_rst_if(fast)
+# Loading work.pix_if(fast)
+# Loading work.result_if(fast)
+# Loading mtiUvm.uvm_pkg(fast)
+# Loading work.g9_pkg(fast)
+# Loading mtiUvm.questa_uvm_pkg(fast)
+# Loading work.tb_top(fast)
+# Loading work.conv_pkg(fast)
+# Loading work.cnn_integration_top_sv_unit(fast)
+# Loading work.cnn_integration_top(fast)
+# Loading work.window_pack_adapter_sv_unit(fast)
+# Loading work.window_pack_adapter(fast)
+# Loading work.conv_top_sv_unit(fast)
+# Loading work.conv_top(fast)
+# Loading work.conv_ctrl_sv_unit(fast)
+# Loading work.conv_ctrl(fast)
+# Loading work.conv_params_sv_unit(fast)
+# Loading work.conv_params(fast)
+# Loading work.conv_engine_16ch_sv_unit(fast)
+# Loading work.conv_engine_16ch(fast)
+# Loading work.vec16_pack_adapter_sv_unit(fast)
+# Loading work.vec16_pack_adapter(fast)
+# Loading C:/Program Files/questasim64_2022.1/uvm-1.1d\win64\uvm_dpi.dll
+# ----------------------------------------------------------------
+# UVM-1.1d
+# (C) 2007-2013 Mentor Graphics Corporation
+# (C) 2007-2013 Cadence Design Systems, Inc.
+# (C) 2006-2013 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# ----------------------------------------------------------------
+# UVM_INFO @ 0: reporter [RNTST] Running test g9_backpressure_test...
+# UVM_INFO tb/env/g9_ref_model.svh(51) @ 0: reporter [m_known] Loaded mnist6: expected -35 10 4 3 84 19 -18 9 41 39 -> class 4
+# UVM_INFO tb/env/g9_ref_model.svh(51) @ 0: reporter [m_known] Loaded mnist0: expected 8 20 27 45 12 -8 -67 101 23 46 -> class 7
+# UVM_INFO tb/env/g9_ref_model.svh(51) @ 0: reporter [m_known] Loaded mnist1: expected 0 34 95 5 -38 9 44 -68 11 -51 -> class 2
+# UVM_INFO tb/env/g9_env.svh(91) @ 0: uvm_test_top.m_env [m_env] Reference model: Group 7 Python model (self-check on sample 6 OK: -35 10 4 3 84 19 -18 9 41 39 )
+# UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+# ----------------------------------------------------------------
+# Name                       Type                      Size  Value
+# ----------------------------------------------------------------
+# uvm_test_top               g9_backpressure_test      -     @485 
+#   m_env                    g9_env                    -     @505 
+#     m_cov                  g9_coverage               -     @555 
+#       img_imp              uvm_analysis_imp_cov_img  -     @562 
+#       res_imp              uvm_analysis_imp_cov_res  -     @570 
+#     m_pix_agent0           pix_agent                 -     @528 
+#       m_drv                pix_driver                -     @706 
+#         rsp_port           uvm_analysis_port         -     @721 
+#         seq_item_port      uvm_seq_item_pull_port    -     @713 
+#       m_mon                pix_monitor               -     @582 
+#         ap                 uvm_analysis_port         -     @589 
+#       m_sqr                uvm_sequencer             -     @597 
+#         rsp_export         uvm_analysis_export       -     @604 
+#         seq_item_export    uvm_seq_item_pull_imp     -     @698 
+#         arbitration_queue  array                     0     -    
+#         lock_queue         array                     0     -    
+#         num_last_reqs      integral                  32    'd1  
+#         num_last_rsps      integral                  32    'd1  
+#     m_reset_agent          reset_agent               -     @517 
+#       m_drv                reset_driver              -     @864 
+#         rsp_port           uvm_analysis_port         -     @879 
+#         seq_item_port      uvm_seq_item_pull_port    -     @871 
+#       m_mon                reset_monitor             -     @740 
+#         ap                 uvm_analysis_port         -     @747 
+#       m_sqr                uvm_sequencer             -     @755 
+#         rsp_export         uvm_analysis_export       -     @762 
+#         seq_item_export    uvm_seq_item_pull_imp     -     @856 
+#         arbitration_queue  array                     0     -    
+#         lock_queue         array                     0     -    
+#         num_last_reqs      integral                  32    'd1  
+#         num_last_rsps      integral                  32    'd1  
+#     m_result_agent0        result_agent              -     @539 
+#       m_drv                result_driver             -     @1022
+#         rsp_port           uvm_analysis_port         -     @1037
+#         seq_item_port      uvm_seq_item_pull_port    -     @1029
+#       m_mon                result_monitor            -     @898 
+#         ap                 uvm_analysis_port         -     @905 
+#       m_sqr                uvm_sequencer             -     @913 
+#         rsp_export         uvm_analysis_export       -     @920 
+#         seq_item_export    uvm_seq_item_pull_imp     -     @1014
+#         arbitration_queue  array                     0     -    
+#         lock_queue         array                     0     -    
+#         num_last_reqs      integral                  32    'd1  
+#         num_last_rsps      integral                  32    'd1  
+#     m_scoreboard           g9_scoreboard             -     @547 
+#       pix0_imp             uvm_analysis_imp_pix0     -     @1060
+#       pix1_imp             uvm_analysis_imp_pix1     -     @1068
+#       res0_imp             uvm_analysis_imp_res0     -     @1076
+#       res1_imp             uvm_analysis_imp_res1     -     @1084
+#       rst_imp              uvm_analysis_imp_rst      -     @1052
+# ----------------------------------------------------------------
+# 
+# UVM_INFO tb/tests/g9_base_test.svh(72) @ 105000: uvm_test_top [uvm_test_top] DUT raised s_axis_tready 0 cycles after reset
+# UVM_INFO tb/tests/g9_tests.svh(254) @ 105000: uvm_test_top [uvm_test_top] fc_out_ready held low for 20000 cycles while 4 images are sent
+# UVM_INFO tb/env/g9_scoreboard.svh(125) @ 200115000: uvm_test_top.m_env.m_scoreboard [m_scoreboard] PASS image #1: core=0 scores=8 20 27 45 12 -8 -67 101 23 46 -> class 7
+# UVM_INFO tb/env/g9_scoreboard.svh(125) @ 217065000: uvm_test_top.m_env.m_scoreboard [m_scoreboard] PASS image #2: core=0 scores=-35 10 4 3 84 19 -18 9 41 39 -> class 4
+# UVM_INFO tb/env/g9_scoreboard.svh(125) @ 234015000: uvm_test_top.m_env.m_scoreboard [m_scoreboard] PASS image #3: core=0 scores=0 34 95 5 -38 9 44 -68 11 -51 -> class 2
+# UVM_INFO tb/env/g9_scoreboard.svh(125) @ 250965000: uvm_test_top.m_env.m_scoreboard [m_scoreboard] PASS image #4: core=0 scores=8 20 27 45 12 -8 -67 101 23 46 -> class 7
+# UVM_INFO tb/tests/g9_tests.svh(263) @ 250965000: uvm_test_top [uvm_test_top] Longest input stall (s_axis_tready low while tvalid high): 17920 cycles
+# UVM_INFO tb/tests/g9_tests.svh(264) @ 250965000: uvm_test_top [uvm_test_top] Cycles a result waited with fc_out_ready low: 18183
+# UVM_INFO tb/tests/g9_tests.svh(268) @ 250965000: uvm_test_top [uvm_test_top] F-CO-10: core stopped taking pixels while its result could not leave
+# UVM_INFO tb/tests/g9_tests.svh(272) @ 250965000: uvm_test_top [uvm_test_top] F-CO-09: result held while fc_out_ready was low (data stability checked by result_if assertions)
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_objection.svh(1267) @ 251215000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# *****************************************************
+# Images accepted by the core(s): 4
+# Results received              : 4
+#   exact match                 : 4
+#   within +-1, same class     : 0
+#   MISMATCH                    : 0
+#   no reference (not checked) : 0
+# Padding bytes 10-15 non-zero  : 0
+# Resets seen                   : 1
+# *****************************************************
+# =====================================================
+#  Functional coverage (V-plan v2 section 4) - this test
+# -----------------------------------------------------
+#  Image types            10.0 %
+#  Pixel values          100.0 %
+#  Scores (class x bin)   72.5 %
+#  Winner class           30.0 %
+#  Input gaps x row pos    0.0 %
+#  Core input stalls     100.0 %
+#  Ready-low periods      33.3 %
+#  Reset cases            25.0 %
+# -----------------------------------------------------
+#  Average of the 8       46.4 %
+#  Score +127 (tracked)    0.0 %  (not required)
+# =====================================================
+#  Per-bin detail: Questa menu View > Coverage > Covergroups
+# 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :   17
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [RNTST]     1
+# [TEST_DONE]     1
+# [UVMTOP]     1
+# [m_env]     1
+# [m_known]     3
+# [m_scoreboard]     4
+# [uvm_test_top]     6
+# ** Note: $finish    : C:/Program Files/questasim64_2022.1/win64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
+#    Time: 251215 ns  Iteration: 56  Instance: /tb_top
+# Break in Task uvm_pkg/uvm_root::run_test at C:/Program Files/questasim64_2022.1/win64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh line 430
+# End time: 12:50:31 on Dec 05,2026, Elapsed time: 0:00:43
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcover 2022.1 Coverage Utility 2022.01 Jan 29 2022
+# Start time: 12:50:33 on Dec 05,2026
+# vcover merge -out merged.ucdb ucdb/g9_backpressure_test_1.ucdb ucdb/g9_image_types_test_1.ucdb ucdb/g9_known_images_test_1.ucdb ucdb/g9_random_test_1.ucdb ucdb/g9_random_test_1348424725.ucdb ucdb/g9_random_test_2.ucdb ucdb/g9_random_test_3.ucdb ucdb/g9_repeat_test_1608458333.ucdb ucdb/g9_reset_test_1.ucdb ucdb/g9_smoke_test_1.ucdb 
+# QuestaSim-64 vcover 2022.1 Coverage Utility 2022.01 Jan 29 2022
+# Merging file ucdb/g9_backpressure_test_1.ucdb
+# Merging file ucdb/g9_image_types_test_1.ucdb
+# Merging file ucdb/g9_known_images_test_1.ucdb
+# Merging file ucdb/g9_random_test_1.ucdb
+# Merging file ucdb/g9_random_test_1348424725.ucdb
+# Merging file ucdb/g9_random_test_2.ucdb
+# Merging file ucdb/g9_random_test_3.ucdb
+# Merging file ucdb/g9_repeat_test_1608458333.ucdb
+# Merging file ucdb/g9_reset_test_1.ucdb
+# Merging file ucdb/g9_smoke_test_1.ucdb
+# Writing merged result to merged.ucdb
+# 
+# End time: 12:50:33 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcover 2022.1 Coverage Utility 2022.01 Jan 29 2022
+# Start time: 12:50:33 on Dec 05,2026
+# vcover report -details -cvg -output reports/functional.txt merged.ucdb 
+# End time: 12:50:33 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcover 2022.1 Coverage Utility 2022.01 Jan 29 2022
+# Start time: 12:50:34 on Dec 05,2026
+# vcover report -code bcesf -output reports/code.txt merged.ucdb 
+# End time: 12:50:34 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcover 2022.1 Coverage Utility 2022.01 Jan 29 2022
+# Start time: 12:50:34 on Dec 05,2026
+# vcover report -html -details -output reports/html merged.ucdb 
+# 
+# End time: 12:50:51 on Dec 05,2026, Elapsed time: 0:00:17
+# Errors: 0, Warnings: 0
+# file1d2a34a0
+# 
+# ======================== REGRESSION SUMMARY ========================
+# g9_smoke_test            1           PASS   UVM_ERROR=0   FATAL=0  MISMATCH=0   SVA=0
+# g9_known_images_test     1           PASS   UVM_ERROR=0   FATAL=0  MISMATCH=0   SVA=0
+# g9_image_types_test      1           PASS   UVM_ERROR=0   FATAL=0  MISMATCH=0   SVA=0
+# g9_random_test           1           FAIL   UVM_ERROR=1   FATAL=0  MISMATCH=1   SVA=0
+# g9_random_test           2           PASS   UVM_ERROR=0   FATAL=0  MISMATCH=0   SVA=0
+# g9_random_test           3           PASS   UVM_ERROR=0   FATAL=0  MISMATCH=0   SVA=0
+# g9_random_test           1348424725  FAIL   UVM_ERROR=1   FATAL=0  MISMATCH=1   SVA=0
+# g9_repeat_test           1608458333  FAIL   UVM_ERROR=1   FATAL=0  MISMATCH=1   SVA=0
+# g9_reset_test            1           PASS   UVM_ERROR=0   FATAL=0  MISMATCH=0   SVA=0
+# g9_backpressure_test     1           PASS   UVM_ERROR=0   FATAL=0  MISMATCH=0   SVA=0
+# --------------------------------------------------------------------
+# Merged coverage: reports/functional.txt  reports/code.txt  reports/html/index.html
+# ====================================================================
+pwd
+# H:/Documents/ICP_2/Phase2_ICP2/g9_uvm_questa
+do regression.do
+# 
+#     {g9_smoke_test          1}
+#     {g9_known_images_test   1}
+#     {g9_image_types_test    1}
+#     {g9_random_test         1}
+#     {g9_random_test         2}
+#     {g9_random_test         3}
+#     {g9_random_test         1348424725}
+#     {g9_repeat_test         1608458333}
+#     {g9_reset_test          1}
+#     {g9_backpressure_test   1}
+# 
+# 1
+# 0
+# QuestaSim-64 vmap 2022.1 Lib Mapping Utility 2022.01 Jan 29 2022
+# vmap work work 
+# Modifying modelsim.ini
+# results/regression_20261205_130205
+# Regression results go to: results/regression_20261205_130205
+# QuestaSim-64 vlog 2022.1 Compiler 2022.01 Jan 29 2022
+# Start time: 13:02:06 on Dec 05,2026
+# vlog -reportprogress 300 -sv -timescale 1ns/1ps "+cover=bcesf" "+incdir+dut/rtl/conv" -f rtl/rtl_files.f 
+# -- Compiling package conv_pkg
+# -- Compiling module input_interface
+# -- Compiling module quant_adapter
+# -- Compiling module line_buffer
+# -- Compiling module window_generator_3x3
+# ** Warning: dut/rtl/conv/conv_ctrl.sv(14): (vlog-13314) Defaulting port 'in_window' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling package conv_ctrl_sv_unit
+# -- Importing package conv_pkg
+# -- Compiling module conv_ctrl
+# ** Warning: dut/rtl/conv/conv_ctrl.sv(14): (vlog-13314) Defaulting port 'in_window' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: dut/rtl/conv/conv_engine_16ch.sv(9): (vlog-13314) Defaulting port 'in_window' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: dut/rtl/conv/conv_engine_16ch.sv(10): (vlog-13314) Defaulting port 'kernels_16' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: dut/rtl/conv/conv_engine_16ch.sv(11): (vlog-13314) Defaulting port 'biases_16' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: dut/rtl/conv/conv_engine_16ch.sv(12): (vlog-13314) Defaulting port 'multipliers_16' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: dut/rtl/conv/conv_engine_16ch.sv(13): (vlog-13314) Defaulting port 'shifts_16' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling package conv_engine_16ch_sv_unit
+# -- Compiling module conv_engine_16ch
+# ** Warning: dut/rtl/conv/conv_engine_16ch.sv(9): (vlog-13314) Defaulting port 'in_window' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: dut/rtl/conv/conv_engine_16ch.sv(10): (vlog-13314) Defaulting port 'kernels_16' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: dut/rtl/conv/conv_engine_16ch.sv(11): (vlog-13314) Defaulting port 'biases_16' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: dut/rtl/conv/conv_engine_16ch.sv(12): (vlog-13314) Defaulting port 'multipliers_16' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: dut/rtl/conv/conv_engine_16ch.sv(13): (vlog-13314) Defaulting port 'shifts_16' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling package conv_params_sv_unit
+# -- Compiling module conv_params
+# ** Warning: dut/rtl/conv/conv_top.sv(14): (vlog-13314) Defaulting port 'in_window' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling package conv_top_sv_unit
+# -- Compiling module conv_top
+# ** Warning: dut/rtl/conv/conv_top.sv(14): (vlog-13314) Defaulting port 'in_window' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling module mp_input_handler
+# -- Compiling module mp_window_gather
+# -- Compiling module mp_max_unit
+# -- Compiling module mp_output_handler
+# -- Compiling module maxpool2x2
+# -- Compiling module flatten_input_handler
+# -- Compiling module flatten_fifo
+# -- Compiling module flatten_output_handler
+# -- Compiling module flatten
+# -- Compiling module fc_layer
+# -- Compiling package window_pack_adapter_sv_unit
+# -- Compiling module window_pack_adapter
+# ** Warning: dut/rtl/integration/vec16_pack_adapter.sv(6): (vlog-13314) Defaulting port 'out_feature_16' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling package vec16_pack_adapter_sv_unit
+# -- Compiling module vec16_pack_adapter
+# ** Warning: dut/rtl/integration/vec16_pack_adapter.sv(6): (vlog-13314) Defaulting port 'out_feature_16' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling package cnn_integration_top_sv_unit
+# -- Compiling module cnn_integration_top
+# -- Compiling module result_fifo
+# -- Compiling module router_input_multi
+# ** Warning: dut/rtl/router/router_input_multi.sv(24): (vlog-13314) Defaulting port 'out_ready' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling module router_output_multi
+# ** Warning: dut/rtl/router/router_output_multi.sv(17): (vlog-13314) Defaulting port 'in_data' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: dut/rtl/router/router_output_multi.sv(18): (vlog-13314) Defaulting port 'in_valid' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# -- Compiling module router_top_g5
+# 
+# Top level modules:
+# 	router_top_g5
+# End time: 13:02:06 on Dec 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 19
+# QuestaSim-64 vlog 2022.1 Compiler 2022.01 Jan 29 2022
+# Start time: 13:02:07 on Dec 05,2026
+# vlog -reportprogress 300 -sv -timescale 1ns/1ps "+incdir+tb+tb/common+tb/agents/reset_agent+tb/agents/pix_agent+tb/agents/result_agent+tb/env+tb/tests" tb/if/clk_rst_if.sv tb/if/pix_if.sv tb/if/result_if.sv tb/g9_pkg.sv tb/tb_top.sv 
+# -- Compiling interface clk_rst_if
+# -- Compiling interface pix_if
+# -- Compiling interface result_if
+# -- Compiling package g9_pkg
+# -- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+# ** Note: (vlog-2286) tb/g9_pkg.sv(8): Using implicit +incdir+C:/Program Files/questasim64_2022.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+# -- Compiling module tb_top
+# -- Importing package g9_pkg
+# 
+# Top level modules:
+# 	tb_top
+# End time: 13:02:08 on Dec 05,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# =================== g9_smoke_test_s1 ===================

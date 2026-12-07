@@ -1,0 +1,27 @@
+// Group 7 RTL (integration commit 5115e9d), copied into dut/rtl. Same order as their dut.f.
+dut/rtl/conv/conv_pkg.sv
+dut/rtl/input_interface/input_interface.sv
+dut/rtl/quant_adapter/quant_adapter.sv
+dut/rtl/image_buffer/line_buffer.sv
+dut/rtl/image_buffer/window_gen.sv
+dut/rtl/conv/conv_ctrl.sv
+dut/rtl/conv/conv_engine_16ch.sv
+dut/rtl/conv/conv_params.sv
+dut/rtl/conv/conv_top.sv
+dut/rtl/maxpool/mp_input_handler.sv
+dut/rtl/maxpool/mp_window_gather.sv
+dut/rtl/maxpool/mp_max_unit.sv
+dut/rtl/maxpool/mp_output_handler.sv
+dut/rtl/maxpool/maxpool2x2.sv
+dut/rtl/flatten/flatten_input_handler.sv
+dut/rtl/flatten/flatten_fifo.sv
+dut/rtl/flatten/flatten_output_handler.sv
+dut/rtl/flatten/flatten.sv
+dut/rtl/fullyconnected/fullyconnected.sv
+dut/rtl/integration/window_pack_adapter.sv
+dut/rtl/integration/vec16_pack_adapter.sv
+dut/rtl/integration/cnn_integration_top.sv
+dut/rtl/router/result_fifo.sv
+dut/rtl/router/router_input_multi.sv
+dut/rtl/router/router_output_multi.sv
+dut/rtl/router/router_top_g5.sv

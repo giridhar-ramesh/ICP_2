@@ -1,0 +1,114 @@
+# -----------------------------------------------------------------------------
+# regression.do: run every Grade 3 test with fixed seeds, save the coverage of
+# each run, merge it into one database and write the reports.
+#
+# In the Questa Transcript:
+#   cd H:/Documents/ICP_2/Phase2_ICP2/g9_uvm_questa
+#   do regression.do
+#
+# Output: one folder per regression, results/regression_<date>_<time>/
+#   <test>_s<seed>/           one folder per run, same files as run.do makes:
+#       run.log waves.wlf waves.do <test>_s<seed>.ucdb functional.txt code.txt
+#   merged.ucdb               all runs merged
+#   summary.txt               pass/fail table (also printed at the end)
+#   functional.txt            covergroups, every bin (all runs merged)
+#   code.txt                  code coverage of Group 7's RTL (merged)
+#   html/index.html           merged reports as web pages
+#
+# Set WAVES to 0 below to skip saving waveforms (faster, less disk).
+# -----------------------------------------------------------------------------
+
+# test name and seed, one run per line. Fixed seeds so a failure can be re-run
+# exactly with:  do run.do <test> rtl <seed>
+set RUNS {
+    {g9_smoke_test          1}
+    {g9_known_images_test   1}
+    {g9_image_types_test    1}
+    {g9_random_test         1}
+    {g9_random_test         2}
+    {g9_random_test         3}
+    {g9_random_test         1348424725}
+    {g9_repeat_test         1608458333}
+    {g9_reset_test          1}
+    {g9_backpressure_test   1}
+}
+
+set WAVES 1
+
+# Keep going when a test stops on $finish or an error
+onbreak  {resume}
+onerror  {resume}
+
+catch {quit -sim}
+if {![file exists work]} { vlib work }
+vmap work work
+
+set REGDIR results/regression_[clock format [clock seconds] -format %Y%m%d_%H%M%S]
+file mkdir $REGDIR
+echo "Regression results go to: $REGDIR"
+
+# ---- compile once -----------------------------------------------------------
+vlog -sv -timescale 1ns/1ps +cover=bcesf +incdir+dut/rtl/conv -f rtl/rtl_files.f
+for {set i 0} {$i < 10} {incr i} {
+    file copy -force dut/rtl/fullyconnected/Data/weights_$i.txt weights_$i.txt
+}
+vlog -sv -timescale 1ns/1ps +incdir+tb+tb/common+tb/agents/reset_agent+tb/agents/pix_agent+tb/agents/result_agent+tb/env+tb/tests \
+    tb/if/clk_rst_if.sv tb/if/pix_if.sv tb/if/result_if.sv \
+    tb/g9_pkg.sv tb/tb_top.sv
+
+# ---- run every test ---------------------------------------------------------
+set results {}
+foreach r $RUNS {
+    set test [lindex $r 0]
+    set seed [lindex $r 1]
+    set name ${test}_s${seed}
+    set out  $REGDIR/$name
+    file mkdir $out
+    echo "=================== $name ==================="
+
+    if {$WAVES} {
+        vsim -onfinish stop -voptargs=+acc -coverage -sv_seed $seed \
+            -wlf $out/waves.wlf -l $out/run.log \
+            +UVM_NO_RELNOTES +UVM_VERBOSITY=UVM_LOW +UVM_TESTNAME=$test \
+            "+RUNDIR=[pwd]" work.tb_top
+        do waves.do
+        file copy -force waves.do $out/waves.do
+    } else {
+        vsim -onfinish stop -coverage -sv_seed $seed -l $out/run.log \
+            +UVM_NO_RELNOTES +UVM_VERBOSITY=UVM_LOW +UVM_TESTNAME=$test \
+            "+RUNDIR=[pwd]" work.tb_top
+    }
+    run -all
+    coverage save -testname $name $out/$name.ucdb
+    quit -sim
+    vcover report -details -cvg -output $out/functional.txt $out/$name.ucdb
+    vcover report -code bcesf   -output $out/code.txt       $out/$name.ucdb
+
+    # read the counts from the log
+    set fh [open $out/run.log]; set txt [read $fh]; close $fh
+    set n_err 0; set n_fat 0; set n_mis 0
+    regexp {UVM_ERROR :\s*(\d+)} $txt -> n_err
+    regexp {UVM_FATAL :\s*(\d+)} $txt -> n_fat
+    regexp {MISMATCH\s*:\s*(\d+)} $txt -> n_mis
+    set n_sva [regexp -all {\*\* Error} $txt]
+    if {$n_err == 0 && $n_fat == 0 && $n_sva == 0} { set verdict PASS } else { set verdict FAIL }
+    lappend results [format "%-24s %-11s %-5s  UVM_ERROR=%-3s FATAL=%-2s MISMATCH=%-3s SVA=%s" \
+        $test $seed $verdict $n_err $n_fat $n_mis $n_sva]
+}
+
+# ---- merge and report -------------------------------------------------------
+vcover merge -out $REGDIR/merged.ucdb {*}[glob $REGDIR/*/*.ucdb]
+vcover report -details -cvg  -output $REGDIR/functional.txt $REGDIR/merged.ucdb
+vcover report -code bcesf    -output $REGDIR/code.txt       $REGDIR/merged.ucdb
+vcover report -html -details -output $REGDIR/html           $REGDIR/merged.ucdb
+
+set fh [open $REGDIR/summary.txt w]
+foreach line $results { puts $fh $line }
+close $fh
+
+echo ""
+echo "======================== REGRESSION SUMMARY ========================"
+foreach line $results { echo $line }
+echo "--------------------------------------------------------------------"
+echo "Everything is in $REGDIR (merged: functional.txt code.txt html/index.html)"
+echo "===================================================================="

@@ -8,7 +8,7 @@ class ready_item extends uvm_sequence_item;
     rand int unsigned cycles;
     rand int unsigned low_pct;   // READY_RANDOM: chance (%) of low per cycle
 
-    constraint c_cycles { cycles inside {[1:100000]}; }
+    constraint c_cycles { cycles inside {[1:100000000]}; }
     constraint c_low    { low_pct <= 100; }
 
     function new (string name = "ready_item");

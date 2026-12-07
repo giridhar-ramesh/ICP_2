@@ -1,0 +1,170 @@
+# vsim -onfinish stop -voptargs="+acc" -coverage -sv_seed 1 -wlf results/regression_20261205_130205/g9_known_images_test_s1/waves.wlf -l results/regression_20261205_130205/g9_known_images_test_s1/run.log "+UVM_NO_RELNOTES" "+UVM_VERBOSITY=UVM_LOW" "+UVM_TESTNAME=g9_known_images_test" "+RUNDIR=H:/Documents/ICP_2/Phase2_ICP2/g9_uvm_questa" work.tb_top 
+# Start time: 13:02:55 on Dec 05,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# Loading sv_std.std
+# Loading work.clk_rst_if(fast)
+# Loading work.pix_if(fast)
+# Loading work.result_if(fast)
+# Loading mtiUvm.uvm_pkg(fast)
+# Loading work.g9_pkg(fast)
+# Loading mtiUvm.questa_uvm_pkg(fast)
+# Loading work.tb_top(fast)
+# Loading work.clk_rst_if(fast__2)
+# Loading work.pix_if(fast__2)
+# Loading work.result_if(fast__2)
+# Loading work.conv_pkg(fast)
+# Loading work.cnn_integration_top_sv_unit(fast)
+# Loading work.cnn_integration_top(fast)
+# Loading work.input_interface(fast)
+# Loading work.quant_adapter(fast)
+# Loading work.line_buffer(fast)
+# Loading work.window_generator_3x3(fast)
+# Loading work.window_pack_adapter_sv_unit(fast)
+# Loading work.window_pack_adapter(fast)
+# Loading work.conv_top_sv_unit(fast)
+# Loading work.conv_top(fast)
+# Loading work.conv_ctrl_sv_unit(fast)
+# Loading work.conv_ctrl(fast)
+# Loading work.conv_params_sv_unit(fast)
+# Loading work.conv_params(fast)
+# Loading work.conv_engine_16ch_sv_unit(fast)
+# Loading work.conv_engine_16ch(fast)
+# Loading work.vec16_pack_adapter_sv_unit(fast)
+# Loading work.vec16_pack_adapter(fast)
+# Loading work.maxpool2x2(fast)
+# Loading work.mp_input_handler(fast)
+# Loading work.mp_window_gather(fast)
+# Loading work.mp_max_unit(fast)
+# Loading work.mp_output_handler(fast)
+# Loading work.flatten(fast)
+# Loading work.flatten_input_handler(fast)
+# Loading work.flatten_fifo(fast)
+# Loading work.flatten_output_handler(fast)
+# Loading work.fc_layer(fast)
+# Loading C:/Program Files/questasim64_2022.1/uvm-1.1d\win64\uvm_dpi.dll
+# ----------------------------------------------------------------
+# UVM-1.1d
+# (C) 2007-2013 Mentor Graphics Corporation
+# (C) 2007-2013 Cadence Design Systems, Inc.
+# (C) 2006-2013 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# ----------------------------------------------------------------
+# UVM_INFO @ 0: reporter [RNTST] Running test g9_known_images_test...
+# UVM_INFO tb/env/g9_ref_model.svh(51) @ 0: reporter [m_known] Loaded mnist6: expected -35 10 4 3 84 19 -18 9 41 39 -> class 4
+# UVM_INFO tb/env/g9_ref_model.svh(51) @ 0: reporter [m_known] Loaded mnist0: expected 8 20 27 45 12 -8 -67 101 23 46 -> class 7
+# UVM_INFO tb/env/g9_ref_model.svh(51) @ 0: reporter [m_known] Loaded mnist1: expected 0 34 95 5 -38 9 44 -68 11 -51 -> class 2
+# UVM_INFO tb/env/g9_env.svh(91) @ 0: uvm_test_top.m_env [m_env] Reference model: Group 7 Python model (self-check on sample 6 OK: -35 10 4 3 84 19 -18 9 41 39 )
+# UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+# ----------------------------------------------------------------
+# Name                       Type                      Size  Value
+# ----------------------------------------------------------------
+# uvm_test_top               g9_known_images_test      -     @485 
+#   m_env                    g9_env                    -     @505 
+#     m_cov                  g9_coverage               -     @555 
+#       img_imp              uvm_analysis_imp_cov_img  -     @562 
+#       res_imp              uvm_analysis_imp_cov_res  -     @570 
+#     m_pix_agent0           pix_agent                 -     @528 
+#       m_drv                pix_driver                -     @706 
+#         rsp_port           uvm_analysis_port         -     @721 
+#         seq_item_port      uvm_seq_item_pull_port    -     @713 
+#       m_mon                pix_monitor               -     @582 
+#         ap                 uvm_analysis_port         -     @589 
+#       m_sqr                uvm_sequencer             -     @597 
+#         rsp_export         uvm_analysis_export       -     @604 
+#         seq_item_export    uvm_seq_item_pull_imp     -     @698 
+#         arbitration_queue  array                     0     -    
+#         lock_queue         array                     0     -    
+#         num_last_reqs      integral                  32    'd1  
+#         num_last_rsps      integral                  32    'd1  
+#     m_reset_agent          reset_agent               -     @517 
+#       m_drv                reset_driver              -     @864 
+#         rsp_port           uvm_analysis_port         -     @879 
+#         seq_item_port      uvm_seq_item_pull_port    -     @871 
+#       m_mon                reset_monitor             -     @740 
+#         ap                 uvm_analysis_port         -     @747 
+#       m_sqr                uvm_sequencer             -     @755 
+#         rsp_export         uvm_analysis_export       -     @762 
+#         seq_item_export    uvm_seq_item_pull_imp     -     @856 
+#         arbitration_queue  array                     0     -    
+#         lock_queue         array                     0     -    
+#         num_last_reqs      integral                  32    'd1  
+#         num_last_rsps      integral                  32    'd1  
+#     m_result_agent0        result_agent              -     @539 
+#       m_drv                result_driver             -     @1022
+#         rsp_port           uvm_analysis_port         -     @1037
+#         seq_item_port      uvm_seq_item_pull_port    -     @1029
+#       m_mon                result_monitor            -     @898 
+#         ap                 uvm_analysis_port         -     @905 
+#       m_sqr                uvm_sequencer             -     @913 
+#         rsp_export         uvm_analysis_export       -     @920 
+#         seq_item_export    uvm_seq_item_pull_imp     -     @1014
+#         arbitration_queue  array                     0     -    
+#         lock_queue         array                     0     -    
+#         num_last_reqs      integral                  32    'd1  
+#         num_last_rsps      integral                  32    'd1  
+#     m_scoreboard           g9_scoreboard             -     @547 
+#       pix0_imp             uvm_analysis_imp_pix0     -     @1060
+#       pix1_imp             uvm_analysis_imp_pix1     -     @1068
+#       res0_imp             uvm_analysis_imp_res0     -     @1076
+#       res1_imp             uvm_analysis_imp_res1     -     @1084
+#       rst_imp              uvm_analysis_imp_rst      -     @1052
+# ----------------------------------------------------------------
+# 
+# UVM_INFO tb/tests/g9_base_test.svh(72) @ 105000: uvm_test_top [uvm_test_top] DUT raised s_axis_tready 0 cycles after reset
+# UVM_INFO tb/tests/g9_tests.svh(45) @ 105000: uvm_test_top [uvm_test_top] Round 1: samples 0, 6, 1 back to back
+# UVM_INFO tb/env/g9_scoreboard.svh(125) @ 18285000: uvm_test_top.m_env.m_scoreboard [m_scoreboard] PASS image #1: core=0 scores=8 20 27 45 12 -8 -67 101 23 46 -> class 7
+# UVM_INFO tb/env/g9_scoreboard.svh(125) @ 35235000: uvm_test_top.m_env.m_scoreboard [m_scoreboard] PASS image #2: core=0 scores=-35 10 4 3 84 19 -18 9 41 39 -> class 4
+# UVM_INFO tb/env/g9_scoreboard.svh(125) @ 52185000: uvm_test_top.m_env.m_scoreboard [m_scoreboard] PASS image #3: core=0 scores=0 34 95 5 -38 9 44 -68 11 -51 -> class 2
+# UVM_INFO tb/tests/g9_tests.svh(51) @ 52185000: uvm_test_top [uvm_test_top] Round 2: same images with input gaps and output backpressure
+# UVM_INFO tb/env/g9_scoreboard.svh(125) @ 77585000: uvm_test_top.m_env.m_scoreboard [m_scoreboard] PASS image #4: core=0 scores=0 34 95 5 -38 9 44 -68 11 -51 -> class 2
+# UVM_INFO tb/env/g9_scoreboard.svh(125) @ 95435000: uvm_test_top.m_env.m_scoreboard [m_scoreboard] PASS image #5: core=0 scores=8 20 27 45 12 -8 -67 101 23 46 -> class 7
+# UVM_INFO tb/env/g9_scoreboard.svh(125) @ 113195000: uvm_test_top.m_env.m_scoreboard [m_scoreboard] PASS image #6: core=0 scores=-35 10 4 3 84 19 -18 9 41 39 -> class 4
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_objection.svh(1267) @ 113395000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# *****************************************************
+# Images accepted by the core(s): 6
+# Results received              : 6
+#   exact match                 : 6
+#   within +-1, same class     : 0
+#   MISMATCH                    : 0
+#   no reference (not checked) : 0
+# Padding bytes 10-15 non-zero  : 0
+# Resets seen                   : 1
+# *****************************************************
+# =====================================================
+#  Functional coverage (V-plan v2 section 4) - this test
+# -----------------------------------------------------
+#  Image types            10.0 %
+#  Pixel values          100.0 %
+#  Scores (class x bin)   72.5 %
+#  Winner class           30.0 %
+#  Input gaps x row pos  100.0 %
+#  Core input stalls      66.7 %
+#  Ready-low periods      55.6 %
+#  Reset cases            25.0 %
+# -----------------------------------------------------
+#  Average of the 8       57.5 %
+#  Score +127 (tracked)    0.0 %  (not required)
+# =====================================================
+#  Per-bin detail: Questa menu View > Coverage > Covergroups
+# 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :   16
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [RNTST]     1
+# [TEST_DONE]     1
+# [UVMTOP]     1
+# [m_env]     1
+# [m_known]     3
+# [m_scoreboard]     6
+# [uvm_test_top]     3
+# ** Note: $finish    : C:/Program Files/questasim64_2022.1/win64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
+#    Time: 113395 ns  Iteration: 56  Instance: /tb_top
+# Break in Task uvm_pkg/uvm_root::run_test at C:/Program Files/questasim64_2022.1/win64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh line 430
+# End time: 13:03:41 on Dec 05,2026, Elapsed time: 0:00:46
+# Errors: 0, Warnings: 0
+# =================== g9_image_types_test_s1 ===================

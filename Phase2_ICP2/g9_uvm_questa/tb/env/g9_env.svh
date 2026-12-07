@@ -15,6 +15,7 @@ class g9_env extends uvm_env;
     g9_scoreboard         m_scoreboard;
     g9_known_answer_model m_known;
     g9_python_model       m_python;
+    g9_coverage           m_cov;
 
     function new (string name, uvm_component parent);
         super.new(name, parent);
@@ -52,6 +53,11 @@ class g9_env extends uvm_env;
 
         m_scoreboard = g9_scoreboard::type_id::create("m_scoreboard", this);
         m_scoreboard.m_ref = choose_ref_model();
+
+        // Functional coverage collector (V-plan v2 section 4)
+        m_cov = g9_coverage::type_id::create("m_cov", this);
+        m_cov.m_cfg   = m_cfg;
+        m_cov.m_known = m_known;
     endfunction
 
     // Reference model for the scoreboard.
@@ -91,6 +97,8 @@ class g9_env extends uvm_env;
         m_reset_agent.m_mon.ap.connect(m_scoreboard.rst_imp);
         m_pix_agent[0].m_mon.ap.connect(m_scoreboard.pix0_imp);
         m_result_agent[0].m_mon.ap.connect(m_scoreboard.res0_imp);
+        m_pix_agent[0].m_mon.ap.connect(m_cov.img_imp);
+        m_result_agent[0].m_mon.ap.connect(m_cov.res_imp);
         if (m_cfg.num_cores > 1) begin
             m_pix_agent[1].m_mon.ap.connect(m_scoreboard.pix1_imp);
             m_result_agent[1].m_mon.ap.connect(m_scoreboard.res1_imp);

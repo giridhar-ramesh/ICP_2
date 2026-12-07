@@ -27,6 +27,19 @@ interface result_if (input logic clk, input logic rst_n);
     a_data_stable : assert property (@(posedge clk) disable iff (!rst_n)
         valid && !ready |=> $stable(data))
         else $error("result_if: fc_out_data changed while stalled");
+    // F-X-01: no result is offered while reset is active, nor on the first
+    // clock edge after it is released. Group 7 use a synchronous reset, so
+    // fc_out_valid is cleared AT the first edge with rst_n low: check from the
+    // edge after that (|=>), not the same edge.
+    a_no_valid_in_reset : assert property (@(posedge clk)
+        !rst_n |=> (valid !== 1'b1))
+        else $error("result_if: fc_out_valid high during reset");
+    a_no_valid_after_reset : assert property (@(posedge clk)
+        $rose(rst_n) |-> (valid !== 1'b1))
+        else $error("result_if: fc_out_valid high right after reset release");
     c_stall    : cover property (@(posedge clk) disable iff (!rst_n) valid && !ready);
+    // a result held for 100+ cycles by backpressure (F-CO-09)
+    c_long_stall : cover property (@(posedge clk) disable iff (!rst_n)
+        (valid && !ready) [*100]);
     c_transfer : cover property (@(posedge clk) disable iff (!rst_n) valid && ready);
 endinterface : result_if

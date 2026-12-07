@@ -1,0 +1,180 @@
+Coverage Report Summary Data by instance
+
+=================================================================================
+=== Instance: /tb_top/dut/u_input_interface
+=== Design Unit: work.input_interface
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        21        21         0   100.00%
+    Conditions                       7         7         0   100.00%
+    Expressions                      8         8         0   100.00%
+    Statements                      24        24         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_quant_adapter
+=== Design Unit: work.quant_adapter
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         5         5         0   100.00%
+    Conditions                       4         4         0   100.00%
+    Expressions                      2         2         0   100.00%
+    Statements                      11        11         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_line_buffer
+=== Design Unit: work.line_buffer
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        11        11         0   100.00%
+    Conditions                       2         2         0   100.00%
+    Expressions                      6         6         0   100.00%
+    Statements                      15        15         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_window_generator_3x3
+=== Design Unit: work.window_generator_3x3
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         5         5         0   100.00%
+    Expressions                      6         6         0   100.00%
+    Statements                      24        24         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_conv_top/u_conv_ctrl
+=== Design Unit: work.conv_ctrl
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        15        15         0   100.00%
+    Expressions                      2         2         0   100.00%
+    Statements                      55        55         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_conv_top/u_conv_params
+=== Design Unit: work.conv_params
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+    Statements                       8         8         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_conv_top/u_conv_engine_16ch
+=== Design Unit: work.conv_engine_16ch
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        19        17         2    89.47%
+    Conditions                       4         2         2    50.00%
+    Statements                      77        75         2    97.40%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_conv_top
+=== Design Unit: work.conv_top
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      6         4         2    66.66%
+    Statements                       2         2         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_vec16_pack_adapter
+=== Design Unit: work.vec16_pack_adapter
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      16        16         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_maxpool/u_in
+=== Design Unit: work.mp_input_handler
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         9         9         0   100.00%
+    Conditions                       2         2         0   100.00%
+    Expressions                      2         2         0   100.00%
+    Statements                      10        10         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_maxpool/u_win
+=== Design Unit: work.mp_window_gather
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         8         8         0   100.00%
+    Statements                      22        22         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_maxpool/u_max
+=== Design Unit: work.mp_max_unit
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        96        96         0   100.00%
+    Conditions                      48        48         0   100.00%
+    Expressions                      3         3         0   100.00%
+    Statements                     113       113         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_maxpool/u_out
+=== Design Unit: work.mp_output_handler
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        21        21         0   100.00%
+    Conditions                       4         4         0   100.00%
+    Expressions                      4         4         0   100.00%
+    Statements                      20        20         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_flatten/u_in_handler
+=== Design Unit: work.flatten_input_handler
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      3         3         0   100.00%
+    Statements                       2         2         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_flatten/u_fifo
+=== Design Unit: work.flatten_fifo
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        15        15         0   100.00%
+    Conditions                       7         5         2    71.42%
+    Expressions                      2         1         1    50.00%
+    Statements                      12        12         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_flatten/u_out_handler
+=== Design Unit: work.flatten_output_handler
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         8         8         0   100.00%
+    Conditions                       2         2         0   100.00%
+    Expressions                      8         8         0   100.00%
+    Statements                       7         7         0   100.00%
+
+=================================================================================
+=== Instance: /tb_top/dut/u_fc_layer
+=== Design Unit: work.fc_layer
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        26        22         4    84.61%
+    Conditions                       8         4         4    50.00%
+    Expressions                      1         1         0   100.00%
+    FSM States                       4         4         0   100.00%
+    FSM Transitions                  7         5         2    71.42%
+    Statements                     126       124         2    98.41%
+
+
+Total Coverage By Instance (filtered view): 92.27%
+
