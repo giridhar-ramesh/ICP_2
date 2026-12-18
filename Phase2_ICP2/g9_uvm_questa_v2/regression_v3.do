@@ -47,6 +47,12 @@ set RUNS {
 # 1 = known-bug mode on for every run, 0 = plain scoreboard (like regression.do)
 set KB 1
 
+# rtl   = Group 7's RTL as delivered (dut/rtl)
+# fixed = the same RTL with our fixes for B-01, B-02, B-03 (dut/rtl_fixed).
+#         Run it with KB 0: with the bugs fixed, every result must match the
+#         model exactly and no known-bug assertion may fire.
+set DUT rtl
+
 set WAVES 1
 
 # Keep going when a test stops on $finish or an error
@@ -57,12 +63,17 @@ catch {quit -sim}
 if {![file exists work]} { vlib work }
 vmap work work
 
-set REGDIR results/regression_v3_[clock format [clock seconds] -format %Y%m%d_%H%M%S]
+set REGDIR results/regression_v3_${DUT}_[clock format [clock seconds] -format %Y%m%d_%H%M%S]
 file mkdir $REGDIR
 echo "Regression results go to: $REGDIR"
 
 # ---- compile once -----------------------------------------------------------
-vlog -sv -timescale 1ns/1ps +cover=bcesf +incdir+dut/rtl/conv -f rtl/rtl_files.f
+if {$DUT == "fixed"} {
+    # Group 7 RTL with our fixes for B-01, B-02, B-03 (dut/rtl_fixed, 18 Dec)
+    vlog -sv -timescale 1ns/1ps +cover=bcesf +incdir+dut/rtl_fixed/conv -f rtl/rtl_files_fixed.f
+} else {
+    vlog -sv -timescale 1ns/1ps +cover=bcesf +incdir+dut/rtl/conv -f rtl/rtl_files.f
+}
 for {set i 0} {$i < 10} {incr i} {
     file copy -force dut/rtl/fullyconnected/Data/weights_$i.txt weights_$i.txt
 }
@@ -82,7 +93,14 @@ foreach r $RUNS {
     set test [lindex $r 0]
     set seed [lindex $r 1]
     set name ${test}_s${seed}
-    if {$KB} { set KBARG "+uvm_set_type_override=g9_env,g9_env_kb +G9_KB_SVA" } else { set KBARG "+G9_KB_OFF" }
+    # two separate variables: Tcl passes each as ONE vsim argument
+    if {$KB} {
+        set KBARG  "+uvm_set_type_override=g9_env,g9_env_kb"
+        set SVAARG "+G9_KB_SVA"
+    } else {
+        set KBARG  "+G9_KB_OFF"
+        set SVAARG "+G9_KB_SVA_OFF"
+    }
     set out  $REGDIR/$name
     file mkdir $out
     echo "=================== $name ==================="
@@ -90,13 +108,13 @@ foreach r $RUNS {
     if {$WAVES} {
         vsim -onfinish stop -voptargs=+acc -coverage -sv_seed $seed \
             -wlf $out/waves.wlf -l $out/run.log \
-            +UVM_NO_RELNOTES +UVM_VERBOSITY=UVM_LOW +UVM_TESTNAME=$test $KBARG \
+            +UVM_NO_RELNOTES +UVM_VERBOSITY=UVM_LOW +UVM_TESTNAME=$test $KBARG $SVAARG \
             "+RUNDIR=[pwd]" work.tb_top work.g9_binds
         do waves.do
         file copy -force waves.do $out/waves.do
     } else {
         vsim -onfinish stop -coverage -sv_seed $seed -l $out/run.log \
-            +UVM_NO_RELNOTES +UVM_VERBOSITY=UVM_LOW +UVM_TESTNAME=$test $KBARG \
+            +UVM_NO_RELNOTES +UVM_VERBOSITY=UVM_LOW +UVM_TESTNAME=$test $KBARG $SVAARG \
             "+RUNDIR=[pwd]" work.tb_top work.g9_binds
     }
     run -all

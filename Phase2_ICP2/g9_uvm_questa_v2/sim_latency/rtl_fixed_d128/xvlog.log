@@ -1,0 +1,54 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/conv/conv_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/input_interface/input_interface.sv" into library work
+INFO: [VRFC 10-311] analyzing module input_interface
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/quant_adapter/quant_adapter.sv" into library work
+INFO: [VRFC 10-311] analyzing module quant_adapter
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/image_buffer/line_buffer.sv" into library work
+INFO: [VRFC 10-311] analyzing module line_buffer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/image_buffer/window_gen.sv" into library work
+INFO: [VRFC 10-311] analyzing module window_generator_3x3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/conv/conv_ctrl.sv" into library work
+INFO: [VRFC 10-311] analyzing module conv_ctrl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/conv/conv_engine_16ch.sv" into library work
+INFO: [VRFC 10-311] analyzing module conv_engine_16ch
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/conv/conv_params.sv" into library work
+INFO: [VRFC 10-311] analyzing module conv_params
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/conv/conv_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module conv_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/maxpool/mp_input_handler.sv" into library work
+INFO: [VRFC 10-311] analyzing module mp_input_handler
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/maxpool/mp_window_gather.sv" into library work
+INFO: [VRFC 10-311] analyzing module mp_window_gather
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/maxpool/mp_max_unit.sv" into library work
+INFO: [VRFC 10-311] analyzing module mp_max_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/maxpool/mp_output_handler.sv" into library work
+INFO: [VRFC 10-311] analyzing module mp_output_handler
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/maxpool/maxpool2x2.sv" into library work
+INFO: [VRFC 10-311] analyzing module maxpool2x2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/flatten/flatten_input_handler.sv" into library work
+INFO: [VRFC 10-311] analyzing module flatten_input_handler
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/flatten/flatten_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module flatten_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/flatten/flatten_output_handler.sv" into library work
+INFO: [VRFC 10-311] analyzing module flatten_output_handler
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/flatten/flatten.sv" into library work
+INFO: [VRFC 10-311] analyzing module flatten
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/fullyconnected/fullyconnected.sv" into library work
+INFO: [VRFC 10-311] analyzing module fc_layer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/integration/window_pack_adapter.sv" into library work
+INFO: [VRFC 10-311] analyzing module window_pack_adapter
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/integration/vec16_pack_adapter.sv" into library work
+INFO: [VRFC 10-311] analyzing module vec16_pack_adapter
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/integration/cnn_integration_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module cnn_integration_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/router/result_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module result_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/router/router_input_multi.sv" into library work
+INFO: [VRFC 10-311] analyzing module router_input_multi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/router/router_output_multi.sv" into library work
+INFO: [VRFC 10-311] analyzing module router_output_multi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/dut/rtl_fixed/router/router_top_g5.sv" into library work
+INFO: [VRFC 10-311] analyzing module router_top_g5
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/tb/standalone/tb_latency.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_latency
+WARNING: [VRFC 10-3824] variable 'e' must explicitly be declared as automatic or static [C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/tb/standalone/tb_latency.sv:38]

@@ -1,0 +1,1 @@
+"tb_latency" -generic_top "DEPTH=64" -timescale "1ns/1ps" -s "lat" 

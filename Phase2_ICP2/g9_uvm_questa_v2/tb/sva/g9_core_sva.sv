@@ -190,11 +190,17 @@ module g9_core_sva #(
     c_result_handshake : cover property (@(posedge clk) disable iff (!rst_n) res_hs);
     c_in_fifo_full     : cover property (@(posedge clk) disable iff (!rst_n) (px_in - px_out) == 5);
     c_fc_word          : cover property (@(posedge clk) disable iff (!rst_n) fc_hs);
-    // A-RS-02: reset hits each FSM in each of its states
-    c_rst_conv_round1  : cover property (@(posedge clk) (rst_n && conv_state == 1'b1) ##1 !rst_n);
-    c_rst_fc_wait      : cover property (@(posedge clk) (rst_n && fc_state == 2'd1) ##1 !rst_n);
-    c_rst_fc_compute   : cover property (@(posedge clk) (rst_n && fc_state == 2'd2) ##1 !rst_n);
-    c_rst_fc_done      : cover property (@(posedge clk) (rst_n && fc_state == 2'd3) ##1 !rst_n);
-    c_rst_mid_image    : cover property (@(posedge clk) (rst_n && px_cnt > 0) ##1 !rst_n);
+    // A-RS-02: reset hits each FSM in each of its states.
+    // The RTL resets synchronously: the first edge that samples rst_n low
+    // moves the FSM from its current state to IDLE. So the state that counts
+    // is the one sampled on that same edge ($fell(rst_n)), not the one a
+    // cycle earlier. (The first version looked one cycle early and reported
+    // c_rst_fc_wait as hit while code coverage showed WAIT_INPUT -> IDLE
+    // never happened, 18 Dec.)
+    c_rst_conv_round1  : cover property (@(posedge clk) $fell(rst_n) && conv_state == 1'b1);
+    c_rst_fc_wait      : cover property (@(posedge clk) $fell(rst_n) && fc_state == 2'd1);
+    c_rst_fc_compute   : cover property (@(posedge clk) $fell(rst_n) && fc_state == 2'd2);
+    c_rst_fc_done      : cover property (@(posedge clk) $fell(rst_n) && fc_state == 2'd3);
+    c_rst_mid_image    : cover property (@(posedge clk) $fell(rst_n) && px_cnt > 0);
 
 endmodule : g9_core_sva

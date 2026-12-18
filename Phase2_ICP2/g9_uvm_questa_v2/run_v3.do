@@ -4,6 +4,9 @@
 #     checkers into Group 7's RTL (no RTL or tb_top change)
 #   - 4th argument "kb" also passes +G9_KB_SVA: known-bug assertions (kb_*)
 #     print a [G9_SVA_KB] warning instead of an error
+#   - KBARG and SVAARG are kept as two separate words: Tcl passes a variable
+#     as ONE vsim argument, so "a +b" in one variable would reach UVM as one
+#     plusarg (that broke the first v3 regression, 18 Dec)
 #   - writes assertions.txt: every assertion and cover directive with its counts
 # run.do and run_v2.do are not changed.
 #
@@ -57,17 +60,22 @@ vmap work work
 # Results folder for this run
 quietly set STAMP  [clock format [clock seconds] -format %Y%m%d_%H%M%S]
 if {$KB == "kb"} {
-    quietly set KBARG "+uvm_set_type_override=g9_env,g9_env_kb +G9_KB_SVA"
+    quietly set KBARG  "+uvm_set_type_override=g9_env,g9_env_kb"
+    quietly set SVAARG "+G9_KB_SVA"
     quietly set OUTDIR results/${TEST}_s${SEED}_kb_${STAMP}
 } else {
-    quietly set KBARG "+G9_KB_OFF"
+    quietly set KBARG  "+G9_KB_OFF"
+    quietly set SVAARG "+G9_KB_SVA_OFF"
     quietly set OUTDIR results/${TEST}_s${SEED}_${STAMP}
 }
 file mkdir $OUTDIR
 echo "Results of this run go to: $OUTDIR"
 
 # DUT
-if {$DUT == "stub"} {
+if {$DUT == "fixed"} {
+    # Group 7 RTL with our fixes for B-01, B-02, B-03 (dut/rtl_fixed, 18 Dec)
+    vlog -sv -timescale 1ns/1ps +cover=bcesf +incdir+dut/rtl_fixed/conv -f rtl/rtl_files_fixed.f
+} elseif {$DUT == "stub"} {
     vlog -sv -timescale 1ns/1ps stub/cnn_integration_top_stub.sv
 } else {
     vlog -sv -timescale 1ns/1ps +cover=bcesf +incdir+dut/rtl/conv -f rtl/rtl_files.f
@@ -97,7 +105,7 @@ vlog -sv -timescale 1ns/1ps +incdir+tb/sva \
 # -assertdebug: lets the Assertions and Cover Directives windows show details
 vsim -onfinish stop -voptargs=+acc -coverage -assertdebug -sv_seed $SEED \
     -wlf $OUTDIR/waves.wlf -l $OUTDIR/run.log \
-    +UVM_NO_RELNOTES +UVM_VERBOSITY=UVM_MEDIUM +UVM_TESTNAME=$TEST $KBARG \
+    +UVM_NO_RELNOTES +UVM_VERBOSITY=UVM_MEDIUM +UVM_TESTNAME=$TEST $KBARG $SVAARG \
     "+RUNDIR=[pwd]" \
     work.tb_top work.g9_binds
 

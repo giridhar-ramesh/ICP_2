@@ -1,0 +1,35 @@
+Vivado Simulator v2024.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2024.1/bin/unwrapped/win64.o/xelab.exe tb_latency -generic_top DEPTH=64 -timescale 1ns/1ps -s lat 
+Multi-threading is on. Using 18 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.conv_pkg
+Compiling module work.input_interface_default
+Compiling module work.quant_adapter
+Compiling module work.line_buffer
+Compiling module work.window_generator_3x3
+Compiling module work.window_pack_adapter
+Compiling module work.conv_ctrl
+Compiling module work.conv_params
+Compiling module work.conv_engine_16ch
+Compiling module work.conv_top
+Compiling module work.vec16_pack_adapter
+Compiling module work.mp_input_handler_default
+Compiling module work.mp_window_gather_default
+Compiling module work.mp_max_unit_default
+Compiling module work.mp_output_handler_default
+Compiling module work.maxpool2x2_default
+Compiling module work.flatten_input_handler(FIFO_DEPTH...
+Compiling module work.flatten_fifo(FIFO_DEPTH=64)
+Compiling module work.flatten_output_handler_default
+Compiling module work.flatten(FIFO_DEPTH=64)
+Compiling module work.fc_layer_default
+Compiling module work.cnn_integration_top_default
+Compiling module work.tb_latency(DEPTH=64)
+Built simulation snapshot lat

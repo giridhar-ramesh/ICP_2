@@ -3,12 +3,15 @@
 //
 // Hits the coverage bins the first regression left empty (5 Dec):
 //
-//  Part A  score/winner bins: 13 images found by searching Group 7's model
+//  Part A  score/winner bins: 14 images found by searching Group 7's model
 //          (closure_data/*.hex, see closure_data/README.txt):
 //            win0, win9            class 0 / class 9 wins
 //            zero_c1 .. zero_c8    a score of exactly 0 for class 1..9
 //                                  (zero_c5 also gives 0 for class 9)
 //            min_c1, min_c2, min_c5  a score of -128 for class 1, 2, 5
+//            sat_c5                class 5 above +127 before clamping (raw
+//                                  141 -> 127): fc_layer clamp branch and
+//                                  cg_plus127 (added 18 Dec)
 //          A reset before each image clears fc_layer's in_reg/w_reg, so the
 //          known FC bug adds nothing and the DUT should give these exact scores.
 //
@@ -34,7 +37,8 @@ class g9_coverage_closure_test extends g9_base_test;
     string names[] = '{"win0", "win9",
                        "zero_c1", "zero_c2", "zero_c3", "zero_c4", "zero_c5",
                        "zero_c6", "zero_c7", "zero_c8",
-                       "min_c1", "min_c2", "min_c5"};
+                       "min_c1", "min_c2", "min_c5",
+                       "sat_c5"};
     // Part C: reset this many cycles after the last pixel of mnist6
     int unsigned reset_points[] = '{5, 50, 150, 250, 330, 380, 386, 388};
 

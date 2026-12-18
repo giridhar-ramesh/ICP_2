@@ -1,0 +1,21 @@
+
+****** xsim v2024.1 (64-bit)
+  **** SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+  **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+  **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+  **** Start of session at: Fri Dec 18 22:12:07 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/lat/xsim_script.tcl
+# xsim {lat} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+=== depth 2: one image alone
+RESULT depth=2  EDGES=83  CYCLES=82  scores=272909ee135403040add
+=== depth 2: two images back to back
+RESULT depth=2  EDGES=83  CYCLES=82  scores=272909ee135403040add
+RESULT depth=2  EDGES=83  CYCLES=82  scores=272909ee135403040add
+$finish called at time : 121725 ns : File "C:/D drive Backup 26-08-26/Lund/ICP2/ICP2_Gerrit/ICP_2/Phase2_ICP2/g9_uvm_questa_v2/tb/standalone/tb_latency.sv" Line 60
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Dec 18 22:12:09 2026...

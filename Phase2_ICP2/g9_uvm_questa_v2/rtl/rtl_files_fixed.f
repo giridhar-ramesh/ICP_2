@@ -1,0 +1,27 @@
+// Group 7 RTL with Group 9 fixes for B-01, B-02, B-03 (18 Dec), in dut/rtl_fixed. Same order as rtl_files.f.
+dut/rtl_fixed/conv/conv_pkg.sv
+dut/rtl_fixed/input_interface/input_interface.sv
+dut/rtl_fixed/quant_adapter/quant_adapter.sv
+dut/rtl_fixed/image_buffer/line_buffer.sv
+dut/rtl_fixed/image_buffer/window_gen.sv
+dut/rtl_fixed/conv/conv_ctrl.sv
+dut/rtl_fixed/conv/conv_engine_16ch.sv
+dut/rtl_fixed/conv/conv_params.sv
+dut/rtl_fixed/conv/conv_top.sv
+dut/rtl_fixed/maxpool/mp_input_handler.sv
+dut/rtl_fixed/maxpool/mp_window_gather.sv
+dut/rtl_fixed/maxpool/mp_max_unit.sv
+dut/rtl_fixed/maxpool/mp_output_handler.sv
+dut/rtl_fixed/maxpool/maxpool2x2.sv
+dut/rtl_fixed/flatten/flatten_input_handler.sv
+dut/rtl_fixed/flatten/flatten_fifo.sv
+dut/rtl_fixed/flatten/flatten_output_handler.sv
+dut/rtl_fixed/flatten/flatten.sv
+dut/rtl_fixed/fullyconnected/fullyconnected.sv
+dut/rtl_fixed/integration/window_pack_adapter.sv
+dut/rtl_fixed/integration/vec16_pack_adapter.sv
+dut/rtl_fixed/integration/cnn_integration_top.sv
+dut/rtl_fixed/router/result_fifo.sv
+dut/rtl_fixed/router/router_input_multi.sv
+dut/rtl_fixed/router/router_output_multi.sv
+dut/rtl_fixed/router/router_top_g5.sv

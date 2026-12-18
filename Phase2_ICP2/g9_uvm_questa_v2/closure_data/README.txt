@@ -14,3 +14,4 @@ zero_c8  expected (Group 7 model): 52 60 39 -14 86 -13 4 1 0 -40  -> class 4
 min_c1   expected (Group 7 model): -128 -128 -77 -125 -128 -75 -128 -128 -128 -128  -> class 5
 min_c2   expected (Group 7 model): -128 -58 -128 -128 -128 -3 -128 -99 -128 -128  -> class 5
 min_c5   expected (Group 7 model): -128 -87 -66 -128 -128 -128 -104 -128 -128 -128  -> class 2
+sat_c5   expected (Group 7 model): -128 -128 -128 -102 -128 127 -128 -128 -116 -128  -> class 5   (class 5 is 141 before clamping, added 18 Dec)

@@ -122,8 +122,8 @@ module g9_fc_sva #(
             // a word is taken: add its 16 inputs
             if (state == WAIT_INPUT && in_valid) begin
                 for (int b = 0; b < 16; b++) begin
-                    int     i = chunk_count * 16 + b;
-                    longint x = longint'($signed(in_data[b*8 +: 8])) + 128;
+                    automatic int     i = chunk_count * 16 + b;
+                    automatic longint x = longint'($signed(in_data[b*8 +: 8])) + 128;
                     for (int n = 0; n < OUTPUT_SIZE; n++) exp_acc[n] += x * fc_weight(n, i);
                 end
             end
