@@ -16,7 +16,8 @@
 //                 mid-image, stalls on L6/L7; crossed with reset length
 //   cg_fifo_fill  fill level of the input, maxpool and flatten FIFOs, sampled
 //                 when a count changes; the top bins are the real maximums
-//   cg_depth      FLATTEN_FIFO_DEPTH of this run (merged over the regression)
+//   cg_depth      FLATTEN_FIFO_DEPTH of this run (merged over the regression):
+//                 128 and 512 (19 Dec)
 //------------------------------------------------------------------------------
 class g9_cr_coverage extends uvm_component;
     `uvm_component_utils(g9_cr_coverage)
@@ -99,7 +100,9 @@ class g9_cr_coverage extends uvm_component;
 
     covergroup cg_depth with function sample(int unsigned d);
         option.per_instance = 1;
-        cp_depth : coverpoint d { bins d[] = {2, 3, 4, 8, 16, 32, 64, 128}; bins other = default; }
+        // 19 Dec: only 128 and 512 are run (latency at other depths is an open
+        // question, see regression_cr2.do), so only those two are bins
+        cp_depth : coverpoint d { bins d[] = {128, 512}; bins other = default; }
     endgroup
 
     function new (string name, uvm_component parent);

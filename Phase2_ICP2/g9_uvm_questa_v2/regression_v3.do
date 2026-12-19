@@ -45,13 +45,13 @@ set RUNS {
 }
 
 # 1 = known-bug mode on for every run, 0 = plain scoreboard (like regression.do)
-set KB 1
+set KB 0
 
 # rtl   = Group 7's RTL as delivered (dut/rtl)
 # fixed = the same RTL with our fixes for B-01, B-02, B-03 (dut/rtl_fixed).
 #         Run it with KB 0: with the bugs fixed, every result must match the
 #         model exactly and no known-bug assertion may fire.
-set DUT rtl
+set DUT fixed
 
 set WAVES 1
 
