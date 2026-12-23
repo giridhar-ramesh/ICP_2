@@ -84,7 +84,14 @@ class g9_cr_coverage extends uvm_component;
     covergroup cg_mp_fill with function sample(int unsigned c);
         option.per_instance = 1;
         // stalls at 6; 8 = 6 plus the 2 words already in the pipeline (worst case of M-04)
-        cp_fill : coverpoint c { bins empty = {0}; bins part = {[1:5]}; bins at_stall = {6}; bins seven = {7}; bins worst = {8}; }
+        // 23 Dec: 8 is the theoretical worst case only. The moment it needs
+        // (6 stored + 2 words in the gather pipeline) is hit, SVA cover
+        // c_fullest, but the 2x2 pooling never emits both of those words into
+        // the FIFO before the stall takes effect: 7 is the most seen in 30+
+        // seeds (7243 stalls). The safety side is checked every cycle by
+        // a_fifo_room / a_no_push_full. So 8 is excluded, with this reason.
+        cp_fill : coverpoint c { bins empty = {0}; bins part = {[1:5]}; bins at_stall = {6}; bins seven = {7};
+                                 ignore_bins worst = {8}; }
     endgroup
 
     covergroup cg_flat_fill (int unsigned d) with function sample(int unsigned c);
@@ -138,6 +145,7 @@ class g9_cr_coverage extends uvm_component;
         bit          rlow_mid = 0;       // an image was half sent during that run
         int unsigned rst_len = 0;
         bit          rst_prev = 1;
+        bit          l6_stall_q = 0, l7_stall_q = 0;   // stall seen on the previous cycle
         int unsigned in_prev = 0, mp_prev = 0, flat_prev = 0;
 
         cg_depth.sample(depth);
@@ -151,8 +159,12 @@ class g9_cr_coverage extends uvm_component;
                     r_conv_round1 = probe.mon_cb.conv_state;
                     r_fc_state    = probe.mon_cb.fc_state;
                     r_mid_image   = (cnt > 0);
-                    r_l6_stall    = probe.mon_cb.l6_valid && !probe.mon_cb.l6_ready;
-                    r_l7_stall    = probe.mon_cb.l7_valid && !probe.mon_cb.l7_ready;
+                    // stall on the cycle BEFORE reset, as SVA c_reset_in_stall
+                    // does: conv_top (L6) has an asynchronous reset, so its
+                    // valid is already 0 on the first edge that sees rst_n low
+                    // (cp_l6 stayed at 0 while the SVA cover was hit)
+                    r_l6_stall    = l6_stall_q;
+                    r_l7_stall    = l7_stall_q;
                     rst_len       = 0;
                 end
                 rst_len++;
@@ -166,6 +178,8 @@ class g9_cr_coverage extends uvm_component;
                                                 rst_len, r_conv_round1, r_fc_state, r_mid_image, r_l6_stall, r_l7_stall), UVM_MEDIUM)
             end
             rst_prev = 1;
+            l6_stall_q = probe.mon_cb.l6_valid && !probe.mon_cb.l6_ready;
+            l7_stall_q = probe.mon_cb.l7_valid && !probe.mon_cb.l7_ready;
 
             //---------------- spacing between images ----------------
             if (pv.mon_cb.valid === 1'b1 && pv.mon_cb.ready === 1'b1) begin

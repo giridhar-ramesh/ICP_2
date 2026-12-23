@@ -52,6 +52,20 @@ class g9_cr2_knobs extends g9_cr_knobs;
         soft pair_mode dist { 0 := 80, 1 := 20 };
     }
 
+    // Replaces round 1's c_image (same name = override). Round 1 asked for a
+    // soft gap_pct of 5..60 in the trickle scenario, but c_legal2 forces
+    // gap_pct to 0, and the solver keeps every soft constraint it can: so it
+    // never picked SC_TRICKLE (0 hits in cg_scen, 19 and 23 Dec). Round 2 makes
+    // its gaps through gap_style instead, so only the image content is kept.
+    constraint c_image {
+        if (scen == SC_CORNER) {
+            soft use_mnist == 0;
+            soft img_type inside {IMG_ZERO, IMG_FULL, IMG_IMPULSE, IMG_STRIPES, IMG_CHECKER, IMG_SPARSE};
+        } else {
+            soft use_mnist dist { 0 := 85, 1 := 15 };
+        }
+    }
+
     function new (string name = "g9_cr2_knobs");
         super.new(name);
     endfunction

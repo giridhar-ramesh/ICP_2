@@ -12,7 +12,9 @@ module g9_binds;
     //--------------------------------------------------------------------------
     // Core ports, debug ports and reset state (cnn_integration_top)
     //--------------------------------------------------------------------------
-    bind cnn_integration_top g9_core_sva u_g9_core_sva (
+    // A-CO-05 limit follows the flatten FIFO depth: 800 at 128 (707 measured),
+    // 3000 above it (2632 measured at 512, three seeds, all results exact).
+    bind cnn_integration_top g9_core_sva #(.MAX_WAIT((FLATTEN_FIFO_DEPTH > 128) ? 3000 : 800)) u_g9_core_sva (
         .clk            (clk),
         .rst_n          (rst_n),
         .s_axis_tdata   (s_axis_tdata),
