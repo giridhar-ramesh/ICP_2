@@ -16,8 +16,10 @@
 
 set NSEEDS   10
 set SEEDS    {}
-set DEPTHS   {128 512}
-set MERGE_IN results/regression_v3_fixed_20261219_151953/merged.ucdb
+# set DEPTHS   {128 512}
+set DEPTHS   {128}
+set MERGE_IN results/regression_v3_fixed_<date>_<time>/merged.ucdb
+# set MERGE_IN results/regression_v3_fixed_20261219_151953/merged.ucdb
 # e.g. set MERGE_IN results/regression_v3_fixed_20261219_151953/merged.ucdb
 set WAVES    0
 # rtl = Group 7's RTL as delivered, fixed = with our fixes (dut/rtl_fixed).

@@ -17,6 +17,16 @@
 //               without a result waiting
 //   cg_reset    reset during pixel input, during computation, while a result
 //               waits, or with the core idle
+//   cg_prev_cur previous image type x current image type ("first after reset"
+//               is its own previous type), and the same image sent twice in a
+//               row (F-CO-02, F-CO-03, F-CO-11: the axis the FC bug lived on)
+//   cg_overlap  what the core is doing when the first pixel of an image goes
+//               in: still computing the previous image, holding its result,
+//               idle, or first image after reset (F-CO-15)
+//   cg_latency  last pixel -> fc_out_valid in clock edges: exactly 392 (the
+//               spec's 391, counted the way our monitors count), longer, and
+//               very long; and whether an earlier image was still computing
+//               when the last pixel went in (F-CO-12, F-CO-13)
 // A table with the coverage of each group is printed at the end of the test.
 //------------------------------------------------------------------------------
 `uvm_analysis_imp_decl(_cov_img)
@@ -29,6 +39,10 @@ typedef enum {
 
 typedef enum { RST_IDLE, RST_DURING_INPUT, RST_DURING_COMPUTE, RST_RESULT_WAITING } rst_case_e;
 typedef enum { ROW_START, ROW_MIDDLE, ROW_END } row_pos_e;
+// Image types grouped for cg_prev_cur: the FC bug carried part of the previous
+// image into the next one, so what matters is how much energy each one has
+typedef enum { PB_FIRST, PB_ZERO, PB_FULL, PB_MNIST, PB_OTHER } img_bucket_e;
+typedef enum { OV_FIRST, OV_COMPUTING, OV_RESULT_WAITING, OV_IDLE } overlap_e;
 
 class g9_coverage extends uvm_component;
     `uvm_component_utils(g9_coverage)
@@ -41,6 +55,16 @@ class g9_coverage extends uvm_component;
 
     // State used by the cycle watcher
     int unsigned images_seen, results_seen;
+
+    // cg_prev_cur: previous image (cleared by reset)
+    img_bucket_e prev_bucket = PB_FIRST;
+    image_t      prev_pixels;
+
+    // cg_latency: clock edges from the last pixel to fc_out_valid. The spec's
+    // 391 cycles is 392 edges counted from the edge the last pixel is taken
+    // on, the same convention as A-CO-04 (LAT_EDGES in g9_core_sva).
+    localparam int unsigned LAT_EDGES = 392;
+    int unsigned lat_min = '1, lat_max = 0;
 
     // Sampled values (covergroups read these through their sample arguments)
     //--------------------------------------------------------------------------
@@ -121,6 +145,37 @@ class g9_coverage extends uvm_component;
         cp_case : coverpoint c;
     endgroup
 
+    covergroup cg_prev_cur with function sample(img_bucket_e prev, img_bucket_e cur, bit same);
+        option.per_instance = 1;
+        cp_prev : coverpoint prev;
+        cp_cur  : coverpoint cur {
+            ignore_bins first = {PB_FIRST};      // the current image is never "first"
+        }
+        x_prev_cur : cross cp_prev, cp_cur;
+        cp_same : coverpoint same {
+            bins different = {0};
+            bins repeated  = {1};               // identical pixels to the image before
+        }
+    endgroup
+
+    covergroup cg_overlap with function sample(overlap_e o);
+        option.per_instance = 1;
+        cp_when : coverpoint o;
+    endgroup
+
+    covergroup cg_latency with function sample(int unsigned lat, bit busy_ahead);
+        option.per_instance = 1;
+        cp_lat : coverpoint lat {
+            bins exact     = {LAT_EDGES};
+            bins longer    = {[LAT_EDGES+1:999]};
+            bins very_long = {[1000:$]};
+        }
+        cp_ahead : coverpoint busy_ahead {
+            bins alone       = {0};
+            bins behind_other = {1};             // an earlier image was still computing
+        }
+    endgroup
+
     //--------------------------------------------------------------------------
     function new (string name, uvm_component parent);
         super.new(name, parent);
@@ -133,6 +188,9 @@ class g9_coverage extends uvm_component;
         cg_stall   = new();
         cg_ready   = new();
         cg_reset   = new();
+        cg_prev_cur = new();
+        cg_overlap  = new();
+        cg_latency  = new();
     endfunction
 
     function void build_phase(uvm_phase phase);
@@ -145,11 +203,24 @@ class g9_coverage extends uvm_component;
     // Accepted image: type and every pixel value
     //--------------------------------------------------------------------------
     function void write_cov_img(image_item t);
-        scores_t dummy;
+        scores_t     dummy;
+        img_class_e  c;
+        img_bucket_e b;
         images_seen++;
-        if (m_known != null && m_known.predict(t.pixels, dummy)) cg_image.sample(IC_MNIST);
-        else cg_image.sample(classify(t.pixels));
+        if (m_known != null && m_known.predict(t.pixels, dummy)) c = IC_MNIST;
+        else c = classify(t.pixels);
+        cg_image.sample(c);
         foreach (t.pixels[p]) cg_pixel.sample(t.pixels[p]);
+        // previous x current image
+        case (c)
+            IC_ZERO  : b = PB_ZERO;
+            IC_FULL  : b = PB_FULL;
+            IC_MNIST : b = PB_MNIST;
+            default  : b = PB_OTHER;
+        endcase
+        cg_prev_cur.sample(prev_bucket, b, (prev_bucket != PB_FIRST) && (t.pixels == prev_pixels));
+        prev_bucket = b;
+        prev_pixels = t.pixels;
     endfunction
 
     //--------------------------------------------------------------------------
@@ -212,8 +283,15 @@ class g9_coverage extends uvm_component;
         int unsigned rlow = 0;       // cycles fc_out_ready low
         bit          waited = 0;     // a result was waiting during that low period
         bit          rst_prev = 1'b1;
+        // cg_overlap / cg_latency
+        longint unsigned cyc = 0;            // clock edges since the test started
+        longint unsigned lp_cyc [$];         // edge of each last pixel, result not yet valid
+        bit              lp_ahead [$];       // was an earlier image still computing then?
+        int unsigned     imgs_since_rst = 0; // images started since the last reset
+        bit              v_prev = 0, hs_prev = 0;
         forever begin
             @(pv.mon_cb);
+            cyc++;
             // Reset: classify the moment it hits, then clear everything
             if (pv.mon_cb.rst_n !== 1'b1) begin
                 if (rst_prev === 1'b1) begin
@@ -228,12 +306,30 @@ class g9_coverage extends uvm_component;
                 rst_prev = 1'b0;
                 cnt = 0; gap = 0; stall = 0; rlow = 0; waited = 0;
                 images_seen = 0; results_seen = 0;
+                prev_bucket = PB_FIRST;
+                lp_cyc.delete(); lp_ahead.delete();
+                imgs_since_rst = 0; v_prev = 0; hs_prev = 0;
                 continue;
             end
             rst_prev = 1'b1;
 
             // Input side
             if (pv.mon_cb.valid === 1'b1 && pv.mon_cb.ready === 1'b1) begin
+                // First pixel of an image: what is the core doing?
+                if (cnt == 0) begin
+                    overlap_e o;
+                    if (imgs_since_rst == 0)           o = OV_FIRST;
+                    else if (lp_cyc.size() > 0)        o = OV_COMPUTING;
+                    else if (rv.mon_cb.valid === 1'b1) o = OV_RESULT_WAITING;
+                    else                               o = OV_IDLE;
+                    cg_overlap.sample(o);
+                    imgs_since_rst++;
+                end
+                // Last pixel: start the latency count
+                if (cnt == IMG_PIXELS - 1) begin
+                    lp_ahead.push_back(lp_cyc.size() > 0);
+                    lp_cyc.push_back(cyc);
+                end
                 if (gap > 0) cg_gap.sample(gap, row_pos(cnt));
                 if (stall > 0) cg_stall.sample(stall);
                 gap = 0; stall = 0;
@@ -244,7 +340,17 @@ class g9_coverage extends uvm_component;
                 gap++;
             end
 
-            // Output side
+            // Output side: a new result is valid on its first cycle, or on the
+            // cycle after the previous one was taken if valid stays high
+            if (rv.mon_cb.valid === 1'b1 && (!v_prev || hs_prev) && lp_cyc.size() > 0) begin
+                int unsigned lat = int'(cyc - lp_cyc.pop_front());
+                cg_latency.sample(lat, lp_ahead.pop_front());
+                if (lat < lat_min) lat_min = lat;
+                if (lat > lat_max) lat_max = lat;
+            end
+            v_prev  = (rv.mon_cb.valid === 1'b1);
+            hs_prev = (rv.mon_cb.valid === 1'b1) && (rv.mon_cb.ready === 1'b1);
+
             if (rv.mon_cb.ready !== 1'b1) begin
                 rlow++;
                 if (rv.mon_cb.valid === 1'b1) waited = 1;
@@ -263,7 +369,9 @@ class g9_coverage extends uvm_component;
         total = (cg_image.get_inst_coverage() + cg_pixel.get_inst_coverage() +
                  cg_score.get_inst_coverage() + cg_winner.get_inst_coverage() +
                  cg_gap.get_inst_coverage()   + cg_stall.get_inst_coverage() +
-                 cg_ready.get_inst_coverage() + cg_reset.get_inst_coverage()) / 8.0;
+                 cg_ready.get_inst_coverage() + cg_reset.get_inst_coverage() +
+                 cg_prev_cur.get_inst_coverage() + cg_overlap.get_inst_coverage() +
+                 cg_latency.get_inst_coverage()) / 11.0;
         $display("=====================================================");
         $display(" Functional coverage (V-plan v2 section 4) - this test");
         $display("-----------------------------------------------------");
@@ -275,8 +383,13 @@ class g9_coverage extends uvm_component;
         $display(" Core input stalls    %6.1f %%", cg_stall.get_inst_coverage());
         $display(" Ready-low periods    %6.1f %%", cg_ready.get_inst_coverage());
         $display(" Reset cases          %6.1f %%", cg_reset.get_inst_coverage());
+        $display(" Previous x current   %6.1f %%", cg_prev_cur.get_inst_coverage());
+        $display(" Image start overlap  %6.1f %%", cg_overlap.get_inst_coverage());
+        $display(" Latency              %6.1f %%", cg_latency.get_inst_coverage());
+        if (lat_max > 0)
+            $display("   (latency seen: %0d .. %0d edges, exact bin = %0d)", lat_min, lat_max, LAT_EDGES);
         $display("-----------------------------------------------------");
-        $display(" Average of the 8     %6.1f %%", total);
+        $display(" Average of the 11    %6.1f %%", total);
         $display(" Score +127 (tracked) %6.1f %%  (not required)", cg_plus127.get_inst_coverage());
         $display("=====================================================");
         $display(" Per-bin detail: Questa menu View > Coverage > Covergroups");
