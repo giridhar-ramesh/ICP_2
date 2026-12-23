@@ -29,6 +29,10 @@
 //  Part C  resets at several points while the core is computing
 //          (5 .. 388 cycles after the last pixel), aimed at the fc_layer FSM
 //          transition the code coverage report missed.
+//
+//  Part D  (23 Dec) an all-zero image right before a real MNIST digit, back to
+//          back: the one previous x current pair (cg_prev_cur ZERO -> MNIST)
+//          the random regression never produced. Both must still be exact.
 //------------------------------------------------------------------------------
 class g9_coverage_closure_test extends g9_base_test;
     `uvm_component_utils(g9_coverage_closure_test)
@@ -104,6 +108,14 @@ class g9_coverage_closure_test extends g9_base_test;
         end
         // a clean image at the end must still be correct
         send_sample("mnist1");
+        wait_for_drain();
+
+        //---------------- Part D ----------------
+        `uvm_info(get_name(), "=== Part D: all-zero image, then MNIST samples 0 and 6, back to back ===", UVM_LOW)
+        send_type(IMG_ZERO);
+        send_sample("mnist0");
+        send_type(IMG_ZERO);
+        send_sample("mnist6");
         wait_for_drain();
     endtask
 

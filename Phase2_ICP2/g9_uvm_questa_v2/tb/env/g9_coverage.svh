@@ -23,10 +23,13 @@
 //   cg_overlap  what the core is doing when the first pixel of an image goes
 //               in: still computing the previous image, holding its result,
 //               idle, or first image after reset (F-CO-15)
-//   cg_latency  last pixel -> fc_out_valid in clock edges: exactly 392 (the
-//               spec's 391, counted the way our monitors count), longer, and
-//               very long; and whether an earlier image was still computing
-//               when the last pixel went in (F-CO-12, F-CO-13)
+//   cg_latency  last pixel -> fc_out_valid in clock edges, from the monitors'
+//               time stamps (same pairing as the scoreboard): exactly 392 (the
+//               spec's 391, counted the way our monitors count) or longer; and
+//               whether an earlier result was still not taken when the last
+//               pixel went in (F-CO-12, F-CO-13). At depth 128 the longest seen
+//               is 707: the core stops taking pixels while a result waits, so
+//               the wait moves to the input, not into this number.
 // A table with the coverage of each group is printed at the end of the test.
 //------------------------------------------------------------------------------
 `uvm_analysis_imp_decl(_cov_img)
@@ -65,6 +68,9 @@ class g9_coverage extends uvm_component;
     // on, the same convention as A-CO-04 (LAT_EDGES in g9_core_sva).
     localparam int unsigned LAT_EDGES = 392;
     int unsigned lat_min = '1, lat_max = 0;
+    time         lat_lp_q   [$];   // last-pixel time of each image without a result yet
+    bit          lat_wait_q [$];   // was an earlier result still not taken then?
+    int unsigned lat_img_q  [$];   // image number, for the log
 
     // Sampled values (covergroups read these through their sample arguments)
     //--------------------------------------------------------------------------
@@ -166,13 +172,12 @@ class g9_coverage extends uvm_component;
     covergroup cg_latency with function sample(int unsigned lat, bit busy_ahead);
         option.per_instance = 1;
         cp_lat : coverpoint lat {
-            bins exact     = {LAT_EDGES};
-            bins longer    = {[LAT_EDGES+1:999]};
-            bins very_long = {[1000:$]};
+            bins exact  = {LAT_EDGES};
+            bins longer = {[LAT_EDGES+1:$]};
         }
         cp_ahead : coverpoint busy_ahead {
-            bins alone       = {0};
-            bins behind_other = {1};             // an earlier image was still computing
+            bins alone        = {0};
+            bins prev_waiting = {1};             // an earlier result was not taken yet
         }
     endgroup
 
@@ -221,6 +226,10 @@ class g9_coverage extends uvm_component;
         cg_prev_cur.sample(prev_bucket, b, (prev_bucket != PB_FIRST) && (t.pixels == prev_pixels));
         prev_bucket = b;
         prev_pixels = t.pixels;
+        // latency: remember when this image's last pixel went in
+        lat_lp_q.push_back(t.last_pixel_time);
+        lat_wait_q.push_back(images_seen - 1 > results_seen);
+        lat_img_q.push_back(images_seen);
     endfunction
 
     //--------------------------------------------------------------------------
@@ -228,6 +237,17 @@ class g9_coverage extends uvm_component;
     //--------------------------------------------------------------------------
     function void write_cov_res(result_item t);
         results_seen++;
+        if (lat_lp_q.size() > 0) begin
+            int unsigned lat  = (t.valid_time - lat_lp_q.pop_front()) / (CLK_PERIOD_NS * 1ns);
+            bit          wait_= lat_wait_q.pop_front();
+            int unsigned img  = lat_img_q.pop_front();
+            cg_latency.sample(lat, wait_);
+            if (lat < lat_min) lat_min = lat;
+            if (lat > lat_max) lat_max = lat;
+            if (lat < LAT_EDGES)
+                `uvm_warning(get_name(), $sformatf("Image %0d since reset: result valid only %0d edges after its last pixel (expected >= %0d)",
+                                                   img, lat, LAT_EDGES))
+        end
         foreach (t.scores[c]) begin
             cg_score.sample(c, t.scores[c]);
             if (t.scores[c] == 127) cg_plus127.sample(c);
@@ -286,7 +306,6 @@ class g9_coverage extends uvm_component;
         // cg_overlap / cg_latency
         longint unsigned cyc = 0;            // clock edges since the test started
         longint unsigned lp_cyc [$];         // edge of each last pixel, result not yet valid
-        bit              lp_ahead [$];       // was an earlier image still computing then?
         int unsigned     imgs_since_rst = 0; // images started since the last reset
         bit              v_prev = 0, hs_prev = 0;
         forever begin
@@ -307,7 +326,8 @@ class g9_coverage extends uvm_component;
                 cnt = 0; gap = 0; stall = 0; rlow = 0; waited = 0;
                 images_seen = 0; results_seen = 0;
                 prev_bucket = PB_FIRST;
-                lp_cyc.delete(); lp_ahead.delete();
+                lp_cyc.delete();
+                lat_lp_q.delete(); lat_wait_q.delete(); lat_img_q.delete();
                 imgs_since_rst = 0; v_prev = 0; hs_prev = 0;
                 continue;
             end
@@ -325,11 +345,8 @@ class g9_coverage extends uvm_component;
                     cg_overlap.sample(o);
                     imgs_since_rst++;
                 end
-                // Last pixel: start the latency count
-                if (cnt == IMG_PIXELS - 1) begin
-                    lp_ahead.push_back(lp_cyc.size() > 0);
-                    lp_cyc.push_back(cyc);
-                end
+                // Last pixel: the image is now computing (for cg_overlap)
+                if (cnt == IMG_PIXELS - 1) lp_cyc.push_back(cyc);
                 if (gap > 0) cg_gap.sample(gap, row_pos(cnt));
                 if (stall > 0) cg_stall.sample(stall);
                 gap = 0; stall = 0;
@@ -342,12 +359,8 @@ class g9_coverage extends uvm_component;
 
             // Output side: a new result is valid on its first cycle, or on the
             // cycle after the previous one was taken if valid stays high
-            if (rv.mon_cb.valid === 1'b1 && (!v_prev || hs_prev) && lp_cyc.size() > 0) begin
-                int unsigned lat = int'(cyc - lp_cyc.pop_front());
-                cg_latency.sample(lat, lp_ahead.pop_front());
-                if (lat < lat_min) lat_min = lat;
-                if (lat > lat_max) lat_max = lat;
-            end
+            if (rv.mon_cb.valid === 1'b1 && (!v_prev || hs_prev) && lp_cyc.size() > 0)
+                void'(lp_cyc.pop_front());
             v_prev  = (rv.mon_cb.valid === 1'b1);
             hs_prev = (rv.mon_cb.valid === 1'b1) && (rv.mon_cb.ready === 1'b1);
 
