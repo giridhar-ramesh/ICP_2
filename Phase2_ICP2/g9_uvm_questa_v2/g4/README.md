@@ -46,7 +46,8 @@ every grade 3 script runs exactly as before.
 | `tb/g9_g4_env.svh` | g9_g4_env_config / g9_g4_env (adds DMA agent + router model) |
 | `tb/g9_g4_base_test.svh` | build for grade 4, `send_package`, `send_pkg`, `set_core_ready`, `wait_router_idle` |
 | `tb/g9_g4_tests.svh` | the four tests above |
-| `if/dma_if.sv` | 32-bit DMA stream + pkg_size_in + busy |
+| `if/dma_if.sv` | 32-bit DMA stream + pkg_size_in + busy; L-DMA rules L-01..L-05 on our stimulus (`stim_rules_on` = 0 while a test sends illegal stimulus on purpose: pkg_zero, short_package case 2) |
+| `sva/g9_router_sva.sv` | router checker R-01..R-15 + covers RC-01..11, bound into router_input_multi by g9_binds_g4; DUT signals only (formal-ready) |
 | `agents/dma_agent/` | item = one package; driver (beat gaps, tlast modes, timeout), monitor (beats + PKG_START on the cycle the router leaves IDLE) |
 | `agents/pix_agent/link_px_item.svh` | one pixel on a router-to-core link |
 
@@ -58,15 +59,72 @@ Grade 4 copies of grade 3 files (diff against the original to see the change):
 | `env/g9_env_config_g4.svh` | `tb/env/g9_env_config.svh` | arrays `[MAX_CORES]` instead of `[2]` |
 | `env/g9_env_g4.svh` | `tb/env/g9_env.svh` | same, plus core 2 connections |
 | `env/g9_scoreboard_g4.svh` | `tb/env/g9_scoreboard.svh` | same, plus core 2 imports |
-| `sva/g9_binds_g4.sv` | `tb/sva/g9_binds.sv` | module g9_binds_g4; A-CO-05 limit 3000 above depth 128 (grade 3 open item 1; longest wait measured 2632 at 512) |
+| `sva/g9_binds_g4.sv` | `tb/sva/g9_binds.sv` | module g9_binds_g4; A-CO-05 limit 3000 above depth 128 (grade 3 open item 1; longest wait measured 2632 at 512); also binds g9_router_sva |
 
 `MAX_CORES = 3` is defined in `g9_g4_pkg`.
 
+## Router assertions (23 Dec 2026)
+
+`sva/g9_router_sva.sv`, bound into router_input_multi. R-01..R-10 are the plan's rules;
+R-11..R-15 were added after the cross-check with the design-spec router properties:
+
+| ID | Rule |
+|---|---|
+| R-11 | a package delivers exactly 784 x pkg_size bytes before the router goes idle |
+| R-12 | no byte reaches a core unless an accepted byte is waiting for it |
+| R-13 | image n of a package goes to core n mod NUM_ACCEL, from core 0, counted from delivered bytes |
+| R-14 | every byte a core takes is the next byte of the last accepted beat, [7:0] first |
+| R-15 | no new beat is accepted while bytes of the previous one still wait |
+
+Verilator 23 Dec: all 12 tests pass with the checker bound (0 failures). Each router
+mutant is caught by an assertion on its first wrong byte: byte swap by R-14, start on
+core 1 by R-13, end on tlast by R-11.
+
 ## Not done yet (plan steps 3 to 8)
 
-Directed tests dma_gaps, tlast, busy, short_package, pkg_zero, big_package;
-router assertions R-01..R-10 + L-DMA; bug injection; g9_g4_coverage and one g9_coverage per
-core; random test; regression_g4.do.
+One g9_coverage per core (grade 3 core coverage watches core 0 only).
+
+## Regression result (Questa, 23 Dec 2026)
+
+33/33 PASS, functional 96.52%, code 97.01% (router 100%), 274 assertions 0
+failures, covers 267/278 (every cover hit on at least one core). Open bins:
+cg_gap ROW_END (cannot happen in grade 4: DMA gaps come only before byte 0 of a
+beat, the row-end pixel is byte 3), cg_stall_g4 both_blocked, cg_score/cg_winner
+(closed with g9_g4_closure_test below).
+
+## Bug injection and closure images (23 Dec 2026)
+
+g4/bugs/: four broken routers, see g4/bugs/README.md. run_g4.do takes a 5th
+argument (bug name); g4/run_bugs_g4.do runs all four and writes CAUGHT/MISSED.
+g9_g4_closure_test: grade 3's 14 closure images (closure_data/) as 1-image
+packages on core 0, then all 14 as one package over every core. Added to
+regression_g4.do.
+
+## Random test and regression (23 Dec 2026)
+
+g4/tb/g9_g4_cr_test.svh: g9_g4_knobs (per package: pkg_size 1-20, image kinds incl.
+zero/impulse/biased, DMA gaps, tlast, per-core fc_out_ready pattern, spacing, reset
+none 85% / idle / mid-beat / image boundary / mid-package / during a stall) and
+g9_g4_cr_test. Plusargs +G4_PKGS=<n> (default 25), +G4_RST_OFF, +G4_STALL_OFF.
+One run: `do g4/run_g4.do g9_g4_cr_test <seed> <N> +G4_PKGS=25`.
+Full regression (12 directed at N=2, round_robin N=3, smoke/round_robin N=1, 10+3+3
+random seeds at N=2/3/1, 2 aimed random runs, merged report):
+`do g4/regression_g4.do` -> results/regression_g4_<stamp>/summary.txt, merged.ucdb.
+Verilator 23 Dec: 8 seeds at N=2, 2 at N=1, 2 at N=3, 20 packages each, all pass.
+Fixed on the way: dma_driver missed a 1-cycle reset that came during a DMA gap and
+kept sending the cut package (testbench bug, not the DUT).
+Expected warnings: grade 3 m_cov "result valid only <392 edges after its last
+pixel" when input gaps were in the image (A-CO-04 applies only without gaps).
+
+## Grade 4 covergroups (23 Dec 2026)
+
+g4/env/g9_g4_coverage.svh (m_g4cov in g9_g4_env) watches dma_if, every pix_if and
+result_if each clock and fills the plan section 8 groups: cg_pkg, cg_route_coreK,
+cg_router_fsm, cg_dma_gap, cg_dma_tlast, cg_stall_g4, cg_parallel, cg_reset_g4,
+cg_reset_next_coreK, cg_limits. Each test prints a "Grade 4 functional coverage"
+table at the end. Verilator: all 12 tests still pass at N=2, smoke and round_robin at
+N=1. Directed tests leave open: packages of 6-20, stalls of 1000+ cycles, most reset
+positions; the random test is meant to fill those.
 
 ## Questa status (22 Dec 2026, QuestaSim 2022.1)
 

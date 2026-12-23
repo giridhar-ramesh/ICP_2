@@ -68,9 +68,19 @@ class dma_driver extends uvm_driver #(dma_item);
 
         for (int unsigned b = 0; b < nb; b++) begin
             if (item.gap_pct > 0 && $urandom_range(99) < item.gap_pct) begin
+                bit rst_in_gap = 0;
                 vif.drv_cb.tvalid <= 1'b0;
                 vif.drv_cb.tlast  <= 1'b0;
-                repeat ($urandom_range(item.max_gap, 1)) @(vif.drv_cb);
+                // a reset during the gap also ends the package (a 1-cycle reset
+                // must not be missed here)
+                repeat ($urandom_range(item.max_gap, 1)) begin
+                    @(vif.drv_cb);
+                    if (vif.drv_cb.rst_n !== 1'b1) rst_in_gap = 1;
+                end
+                if (rst_in_gap) begin
+                    `uvm_info(get_name(), $sformatf("Reset during a gap: package dropped at beat %0d of %0d", b, nb), UVM_MEDIUM)
+                    break;
+                end
             end
             vif.drv_cb.tdata    <= item.beat(b);
             vif.drv_cb.tlast    <= (b == tlast_beat);

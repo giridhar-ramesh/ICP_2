@@ -58,10 +58,12 @@ package g9_g4_pkg;
     `include "g9_coverage.svh"
     `include "g9_env_g4.svh"
     `include "g9_router_model.svh"
+    `include "g9_g4_coverage.svh"
     `include "g9_g4_env.svh"
 
     // Tests: grade 3 base test (reset, drain helpers) + grade 4 tests
     `include "g9_base_test.svh"
     `include "g9_g4_base_test.svh"
     `include "g9_g4_tests.svh"
+    `include "g9_g4_cr_test.svh"
 endpackage : g9_g4_pkg

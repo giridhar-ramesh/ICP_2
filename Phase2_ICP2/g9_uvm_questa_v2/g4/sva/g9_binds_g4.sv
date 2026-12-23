@@ -1,6 +1,7 @@
-// GRADE 4 COPY of tb/sva/g9_binds.sv (21 Dec), module g9_binds_g4. Same binds;
-// only A-CO-05's limit changes. The checker modules are the grade 3 files in
-// tb/sva, unchanged. g4/run_g4.do loads g9_binds_g4 as the second top.
+// GRADE 4 COPY of tb/sva/g9_binds.sv (21 Dec), module g9_binds_g4. Same core binds;
+// only A-CO-05's limit changes, plus the router checker g4/sva/g9_router_sva.sv
+// (23 Dec). The core checker modules are the grade 3 files in tb/sva, unchanged.
+// g4/run_g4.do loads g9_binds_g4 as the second top.
 //------------------------------------------------------------------------------
 // g9_binds: attaches every Group 9 checker to Group 7's RTL.
 //
@@ -119,5 +120,16 @@ module g9_binds_g4;
         .weights_0(weights_0), .weights_1(weights_1), .weights_2(weights_2), .weights_3(weights_3),
         .weights_4(weights_4), .weights_5(weights_5), .weights_6(weights_6), .weights_7(weights_7),
         .weights_8(weights_8), .weights_9(weights_9));
+    //--------------------------------------------------------------------------
+    // Router checker (grade 4): R-01 .. R-15 and covers, see g9_router_sva.sv
+    //--------------------------------------------------------------------------
+    bind router_input_multi g9_router_sva #(
+        .NUM_ACCEL(NUM_ACCEL), .PKG_SIZE_W(PKG_SIZE_W), .BEATS_PER_IMAGE(BEATS_PER_IMAGE),
+        .BEAT_CNT_W(BEAT_CNT_W), .ACCEL_IDX_W(ACCEL_IDX_W)) u_g9_router_sva (
+        .clk(clk), .rst_n(rst_n),
+        .pkg_size_in(pkg_size_in), .s_axis_tdata(s_axis_tdata), .s_axis_tvalid(s_axis_tvalid),
+        .s_axis_tready(s_axis_tready), .out_data(out_data), .out_valid(out_valid), .out_ready(out_ready),
+        .busy(busy), .state(state), .beat_cnt(beat_cnt), .byte_idx(byte_idx), .target_accel(target_accel),
+        .image_cnt(image_cnt), .pkg_size_latched(pkg_size_latched), .data_reg_valid(data_reg_valid));
 
 endmodule : g9_binds_g4

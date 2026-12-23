@@ -7,6 +7,7 @@
 //   - the DMA agent (drives the 32-bit stream and pkg_size_in)
 //   - the router model, fed by the DMA monitor, the reset monitor and every
 //     link monitor's per-pixel port
+//   - g9_g4_coverage, the grade 4 covergroups (reads the interfaces directly)
 //------------------------------------------------------------------------------
 class g9_g4_env_config extends g9_env_config;
     `uvm_object_utils(g9_g4_env_config)
@@ -29,6 +30,7 @@ class g9_g4_env extends g9_env;
     g9_g4_env_config m_g4cfg;
     dma_agent        m_dma_agent;
     g9_router_model  m_router;
+    g9_g4_coverage   m_g4cov;
 
     function new (string name, uvm_component parent);
         super.new(name, parent);
@@ -47,6 +49,14 @@ class g9_g4_env extends g9_env;
 
         m_router = g9_router_model::type_id::create("m_router", this);
         m_router.num_cores = m_cfg.num_cores;
+
+        uvm_config_db #(int unsigned)::set(this, "m_g4cov", "num_cores", m_cfg.num_cores);
+        m_g4cov = g9_g4_coverage::type_id::create("m_g4cov", this);
+        m_g4cov.dma_vif   = m_g4cfg.dma_vif;
+        for (int k = 0; k < m_cfg.num_cores; k++) begin
+            m_g4cov.pix_vif[k]    = m_cfg.pix_vif[k];
+            m_g4cov.result_vif[k] = m_cfg.result_vif[k];
+        end
     endfunction
 
     function void connect_phase(uvm_phase phase);

@@ -665,8 +665,12 @@ class g9_g4_short_package_test extends g9_g4_base_test;
         foreach (base[k]) base[k] = m_g4env.m_router.n_px_core[k];
         imgs.delete();
         imgs.push_back(c);
+        // This package's pkg_size (1) differs inside the open package (2):
+        // the DMA-input rule L-05 is off for it, on purpose (F-IR-20)
+        m_g4cfg.dma_vif.stim_rules_on = 0;
         send_pkg(imgs, "new package of 1 while the short one is open");
         wait_router_idle();
+        m_g4cfg.dma_vif.stim_rules_on = 1;
         wait_for_drain();
         if (m_g4env.m_router.n_px_core[1] - base[1] == IMG_PIXELS && m_g4env.m_router.n_px_core[0] == base[0])
             `uvm_info(get_name(), "FINDING (F-IR-22): the next package's image went to core 1 as image 1 of the short package; its pkg_size was ignored. Only a reset recovers a short package", UVM_LOW)
@@ -769,6 +773,9 @@ class g9_g4_pkg_zero_test extends g9_g4_base_test;
         int unsigned   beats0 = m_g4env.m_router.n_beats;
         foreach (px0[k]) px0[k] = m_g4env.m_router.n_px_core[k];
         `uvm_info(get_name(), {what, ": the router must stay idle"}, UVM_LOW)
+        // pkg_size 0 and a dropped tvalid break the DMA-input rules L-01 and
+        // L-04 on purpose: they are off while this package is offered
+        d.stim_rules_on = 0;
         fork
             begin
                 send_package(imgs, what, 0, 0, 4, TLAST_LAST, -1, TIMEOUT, to);
@@ -781,6 +788,8 @@ class g9_g4_pkg_zero_test extends g9_g4_base_test;
                 if (d.mon_cb.tready === 1'b1) rdy_hi++;
             end
         join
+        @(d.mon_cb);
+        d.stim_rules_on = 1;
         if (!to)
             `uvm_error(get_name(), $sformatf("%s: the router took the data (driver did not time out)", what))
         if (busy_hi || rdy_hi)
@@ -861,3 +870,68 @@ class g9_g4_big_package_test extends g9_g4_base_test;
                                         m_env.m_scoreboard.n_images - m_env.m_scoreboard.n_cache_hits, m_env.m_scoreboard.n_cache_hits), UVM_LOW)
     endtask
 endclass : g9_g4_big_package_test
+
+//------------------------------------------------------------------------------
+// g9_g4_closure_test: grade 3's score/winner closure images through the router
+//
+// The 14 images grade 3 found by searching Group 7's model (closure_data/*.hex,
+// see closure_data/README.txt), each one as its own 1-image package so it lands
+// on core 0, where the grade 3 coverage (cg_score, cg_winner, cg_plus127)
+// watches:
+//   win0, win9            class 0 / class 9 wins
+//   zero_c1 .. zero_c8    a score of exactly 0 for class 1..9
+//   min_c1, min_c2, min_c5  a score of -128 for class 1, 2, 5
+//   sat_c5                class 5 above +127 before clamping
+// Then all 14 again as one package, so they also go through core 1 (and 2):
+// the same scores must come out on every core.
+// Checks: router model and scoreboard (Python model, +-1) as in every test.
+// Plusarg +CLOSURE_DIR=<dir> (default closure_data).
+//------------------------------------------------------------------------------
+class g9_g4_closure_test extends g9_g4_base_test;
+    `uvm_component_utils(g9_g4_closure_test)
+
+    string closure_dir = "closure_data";
+    string names[] = '{"win0", "win9",
+                       "zero_c1", "zero_c2", "zero_c3", "zero_c4", "zero_c5",
+                       "zero_c6", "zero_c7", "zero_c8",
+                       "min_c1", "min_c2", "min_c5",
+                       "sat_c5"};
+
+    function new (string name, uvm_component parent);
+        super.new(name, parent);
+    endfunction
+
+    function bit load_hex(string f, output image_t img);
+        logic [7:0] px [IMG_PIXELS];
+        $readmemh(f, px);
+        if ($isunknown(px[0]) || $isunknown(px[IMG_PIXELS-1])) return 0;
+        foreach (px[p]) img[p] = px[p];
+        return 1;
+    endfunction
+
+    virtual task run_traffic();
+        string  d;
+        image_t all [$];
+        if ($value$plusargs("CLOSURE_DIR=%s", d)) closure_dir = d;
+
+        `uvm_info(get_name(), "=== Part 1: each closure image as a 1-image package (core 0) ===", UVM_LOW)
+        foreach (names[i]) begin
+            image_t img;
+            image_t one [$];
+            string  f = $sformatf("%s/%s.hex", closure_dir, names[i]);
+            if (!load_hex(f, img)) begin
+                `uvm_error(get_name(), $sformatf("Could not read %s", f))
+                continue;
+            end
+            all.push_back(img);
+            one.push_back(img);
+            send_pkg(one, names[i]);
+            wait_router_idle();
+            wait_for_drain();
+        end
+
+        `uvm_info(get_name(), $sformatf("=== Part 2: all %0d closure images as one package (every core) ===", all.size()), UVM_LOW)
+        send_pkg(all, "closure, all cores");
+        wait_router_idle();
+    endtask
+endclass : g9_g4_closure_test
